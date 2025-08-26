@@ -1,0 +1,29 @@
+# Task ID: 39
+# Title: Configure Environment Variables
+# Status: pending
+# Dependencies: 38
+# Priority: high
+# Description: Configure environment variables using `dotenv` to manage API keys, database URLs, and other sensitive information.
+# Details:
+1.  Create a `.env` file in the root directory.
+2.  Add necessary environment variables such as:
+    *   `PORT`: Port for the Express server.
+    *   `PINECONE_API_KEY`: API key for Pinecone.
+    *   `PINECONE_ENVIRONMENT`: Pinecone environment.
+    *   `DATABASE_URL`: URL for the database (if applicable).
+
+Example `.env`:
+```
+PORT=3000
+PINECONE_API_KEY=YOUR_PINECONE_API_KEY
+PINECONE_ENVIRONMENT=YOUR_PINECONE_ENVIRONMENT
+```
+
+3.  Update `index.js` to use `dotenv`:
+```javascript
+require('dotenv').config();
+console.log(process.env.PINECONE_API_KEY) // Verify the API key is loaded
+```
+
+# Test Strategy:
+Run the application and verify that the environment variables are correctly loaded using `console.log(process.env.YOUR_VARIABLE)`.

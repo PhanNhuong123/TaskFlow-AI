@@ -1,0 +1,17 @@
+# Task ID: 15
+# Title: Integrate AI for Issue Analysis and Clarification
+# Status: pending
+# Dependencies: 12, 14
+# Priority: medium
+# Description: Integrate AI to analyze issue reports and automatically ask clarifying questions.
+# Details:
+1.  Choose an appropriate AI model (e.g., a pre-trained language model or a custom model).
+2.  Implement logic to analyze the issue report content.
+3.  Define rules or prompts for generating clarifying questions based on missing information (e.g., environment, steps to reproduce).
+4.  Send the clarifying questions back to the frontend for the user to answer.
+
+# Test Strategy:
+1.  Submit an issue report with missing information.
+2.  Verify that the AI generates appropriate clarifying questions.
+3.  Answer the clarifying questions and submit the updated report.
+4.  Check if the complete report is stored in the Pinecone database.

@@ -1,0 +1,18 @@
+# Task ID: 2
+# Title: Xây dựng Backend API cốt lõi
+# Status: done
+# Dependencies: 1
+# Priority: high
+# Description: Phát triển các API endpoint cơ bản để xử lý báo cáo và lưu trữ dữ liệu
+# Details:
+- Thiết lập Node.js + Express.js server
+- Tạo các endpoint: POST /api/reports, GET /api/reports, PUT /api/reports/:id
+- Implement middleware xác thực và validation
+- Kết nối với Pinecone (SDK) để upsert/query vector và lưu metadata
+- Xử lý lỗi và logging
+
+# Test Strategy:
+- Unit test cho từng endpoint
+- Integration test với database
+- Performance test cho các API calls
+- Security test cho authentication

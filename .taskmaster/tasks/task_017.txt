@@ -1,0 +1,17 @@
+# Task ID: 17
+# Title: Implement Storage and Reuse of Information in Pinecone
+# Status: pending
+# Dependencies: 16
+# Priority: high
+# Description: Implement the functionality to store all reports, solutions, and answers in Pinecone as vectors.
+# Details:
+1.  Define the vector embedding model (e.g., Sentence-BERT).
+2.  Implement logic to generate vector embeddings for issue reports, solutions, and answers.
+3.  Store the vector embeddings in Pinecone along with the corresponding data.
+4.  Implement similarity search to find similar issues based on vector embeddings.
+
+# Test Strategy:
+1.  Submit an issue report and a solution.
+2.  Verify that the vector embeddings are generated correctly.
+3.  Check if the vector embeddings are stored in Pinecone.
+4.  Test the similarity search functionality to find similar issues.

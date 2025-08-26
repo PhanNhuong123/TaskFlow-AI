@@ -1,0 +1,74 @@
+# Task ID: 37
+# Title: Update Documentation and Create Docker Compose File
+# Status: pending
+# Dependencies: 33, 34
+# Priority: low
+# Description: Create comprehensive `README.md` files for both the server and client projects, detailing setup, execution, and testing procedures. Additionally, develop a `docker-compose.yml` file to facilitate simultaneous execution of both projects.
+# Details:
+1.  **Create `README.md` for Server:**
+    *   Navigate to the `server/` directory.
+    *   Create a `README.md` file.
+    *   Include sections on:
+        *   Project Description: Briefly describe the server's purpose.
+        *   Setup Instructions: Detail steps to install Node.js, npm, and project dependencies (`npm install`).
+        *   Configuration: Explain environment variables setup (e.g., `.env` file).
+        *   Running the Server: Provide the command to start the server (`npm start`).
+        *   Testing: Describe how to run tests and verify API endpoints.
+        *   Deployment: Outline basic deployment steps.
+2.  **Create `README.md` for Client:**
+    *   Navigate to the `client/` directory.
+    *   Create a `README.md` file.
+    *   Include sections on:
+        *   Project Description: Briefly describe the client's purpose.
+        *   Setup Instructions: Detail steps to install Node.js, npm, and project dependencies (`npm install`).
+        *   Configuration: Explain any client-side configuration.
+        *   Running the Client: Provide the command to start the development server (`npm start`).
+        *   Testing: Describe how to run tests and verify UI components.
+        *   Build: Explain how to build the client for production (`npm run build`).
+3.  **Create `docker-compose.yml`:**
+    *   Create a `docker-compose.yml` file at the project root.
+    *   Define services for both the server and client.
+    *   Use appropriate Docker images for Node.js and any other dependencies.
+    *   Map ports for both services (e.g., 3000 for client, 5000 for server).
+    *   Define volumes to mount the source code for development.
+    *   Set environment variables for both services.
+    *   Ensure the client service depends on the server service to start in the correct order.
+    *   Example `docker-compose.yml` structure:
+
+    ```yaml
+    version: "3.8"
+    services:
+      server:
+        build: ./server
+        ports:
+          - "5000:5000"
+        environment:
+          - NODE_ENV=development
+        volumes:
+          - ./server:/app
+          - /app/node_modules
+      client:
+        build: ./client
+        ports:
+          - "3000:3000"
+        depends_on:
+          - server
+        environment:
+          - REACT_APP_API_URL=http://localhost:5000
+        volumes:
+          - ./client:/app
+          - /app/node_modules
+    ```
+
+# Test Strategy:
+1.  **Verify `README.md` files:**
+    *   Check that both `README.md` files exist in the `server/` and `client/` directories.
+    *   Ensure that all sections are present and contain accurate information.
+    *   Follow the instructions in the `README.md` files to set up, run, and test both projects.
+2.  **Verify `docker-compose.yml`:**
+    *   Run `docker-compose up --build` to build and start the services.
+    *   Verify that both the server and client start without errors.
+    *   Access the client application in the browser (e.g., `http://localhost:3000`).
+    *   Send API requests from the client to the server and verify that they are successful.
+    *   Check the logs for both services to ensure there are no errors or warnings.
+    *   Modify the source code in either the server or client and verify that the changes are reflected in the running containers (hot reloading).

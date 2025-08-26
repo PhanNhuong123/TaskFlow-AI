@@ -1,0 +1,17 @@
+# Task ID: 9
+# Title: Thiết kế pipeline embedding và upsert dữ liệu vào Pinecone
+# Status: pending
+# Dependencies: 1, 2
+# Priority: high
+# Description: Xác định embedding model, chuẩn hóa dữ liệu báo cáo/giải pháp và upsert vector + metadata vào Pinecone.
+# Details:
+- Chọn embedding model (ví dụ: text-embedding-3-large hoặc tương đương)
+- Chuẩn hóa dữ liệu: tách trường quan trọng (mô tả, môi trường, mức độ nghiêm trọng, bước tái hiện)
+- Tạo hàm embedding và batch upsert vào Pinecone với metadata đầy đủ
+- Thiết kế chiến lược cập nhật/xóa (idempotent upsert theo reportId)
+- Ghi log và metrics cho pipeline
+
+# Test Strategy:
+- Unit test cho hàm embedding và upsert
+- Kiểm tra số lượng vector, metadata chính xác
+- Query thử một báo cáo mới để thấy kết quả tương tự xuất hiện

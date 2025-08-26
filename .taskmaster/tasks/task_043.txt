@@ -1,0 +1,32 @@
+# Task ID: 43
+# Title: Implement Error Handling
+# Status: pending
+# Dependencies: 42
+# Priority: medium
+# Description: Implement comprehensive error handling to catch and handle exceptions gracefully, providing informative error messages to the client.
+# Details:
+1.  Implement error handling middleware in `index.js`:
+```javascript
+// index.js
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).send('Something broke!');
+});
+```
+2.  Use `try...catch` blocks in route handlers to catch errors:
+```javascript
+// routes/reportRoutes.js
+router.post('/', async (req, res) => {
+  try {
+    const report = new Report(req.body);
+    await report.save();
+    res.status(201).send(report);
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('Failed to create report');
+  }
+});
+```
+
+# Test Strategy:
+Simulate errors in the route handlers (e.g., by providing invalid data to the database) and verify that the error handling middleware catches the errors and returns a 500 status code with an appropriate error message.

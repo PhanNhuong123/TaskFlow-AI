@@ -1,0 +1,35 @@
+# Task ID: 30
+# Title: Setup Project Repository
+# Status: done
+# Dependencies: 13
+# Priority: high
+# Description: Create the basic project structure with `server/` and `client/` directories at the root level. This will house the backend and frontend code respectively.
+# Details:
+1. Create a new repository on GitHub or GitLab.
+2. Clone the repository to your local machine.
+3. Create `server/` (originally `backend/`) and `client/` (originally `frontend/`) directories at the root level of the project.
+4. Initialize a Node.js project in the `server/` directory using `npm init -y`.
+5. Initialize a React.js project in the `client/` directory using `create-react-app` or similar.
+6. Create a `.gitignore` file to exclude `node_modules/` and other unnecessary files.
+7. Commit and push the initial project structure to the remote repository.
+
+# Test Strategy:
+1. Verify that the `server/` and `client/` directories exist at the root level of the project.
+2. Check that the `server/` directory contains a `package.json` file.
+3. Check that the `client/` directory contains a `package.json` file and the basic React.js project structure.
+4. Verify that the `.gitignore` file excludes `node_modules/` and other unnecessary files.
+5. Clone the repository to a new location and verify that the project structure is intact.
+
+# Subtasks:
+## 1.  [completed]
+### Dependencies: None
+### Description: Create server/ (originally backend/) and client/ (originally frontend/) directories at the root level of the project.
+### Details:
+
+
+## 2.  [completed]
+### Dependencies: None
+### Description: Verify the directory structure is correct.
+### Details:
+
+

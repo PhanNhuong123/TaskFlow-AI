@@ -1,0 +1,18 @@
+# Task ID: 11
+# Title: Setup Backend with Node.js and Express.js
+# Status: done
+# Dependencies: None
+# Priority: high
+# Description: Set up the basic Node.js and Express.js backend project structure with necessary dependencies.
+# Details:
+1.  Initialize a new Node.js project: `npm init -y`
+2.  Install Express.js: `npm install express`
+3.  Create `app.js` or `index.js` to define basic routes and middleware.
+4.  Install `cors` to handle Cross-Origin Resource Sharing: `npm install cors`
+5.  Install `dotenv` to manage environment variables: `npm install dotenv`
+6.  Create a `.env` file to store configuration variables.
+7.  Configure basic middleware (CORS, JSON parsing).
+
+# Test Strategy:
+1.  Start the server using `node app.js` or `nodemon app.js`.
+2.  Send a GET request to the base URL (`/`) and verify that the server responds with a 200 OK status code.

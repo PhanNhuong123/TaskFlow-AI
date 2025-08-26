@@ -1,0 +1,20 @@
+# Task ID: 31
+# Title: Move Server Code to Server Directory
+# Status: pending
+# Dependencies: 11, 30
+# Priority: high
+# Description: Move the existing server-side code, including Express server setup, Pinecone service integration, API routes, and related configurations, into the `server/` directory.
+# Details:
+1. Create a `server/` directory if it doesn't already exist.
+2. Move all server-related files (e.g., `app.js`, route definitions, Pinecone service files, configuration files) into the `server/` directory.
+3. Update all file paths and import statements to reflect the new directory structure.
+4. Ensure environment variables and configuration settings are correctly loaded and accessible after the move.
+5. Verify that the `package.json` file in the `server/` directory contains all necessary dependencies.
+6. Update the start script in `package.json` to point to the new server entry point (e.g., `node server/app.js`).
+
+# Test Strategy:
+1. Start the server using the updated start script (`npm start` in the `server/` directory).
+2. Send requests to various API endpoints and verify that they return the expected responses.
+3. Test the Pinecone integration by querying and upserting data.
+4. Check the server logs for any errors or warnings related to file paths or dependencies.
+5. Ensure that the server functions correctly after the code has been moved to the `server/` directory.

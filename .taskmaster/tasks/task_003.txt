@@ -1,0 +1,50 @@
+# Task ID: 3
+# Title: Phát triển Frontend giao diện báo cáo
+# Status: done
+# Dependencies: 2
+# Priority: high
+# Description: Xây dựng giao diện React.js để thành viên có thể gửi báo cáo vấn đề
+# Details:
+- Thiết lập React.js project với Tailwind CSS
+- Tạo form báo cáo với các trường: mô tả, môi trường, mức độ nghiêm trọng
+- Implement responsive design cho mobile và desktop
+- Tích hợp với backend API
+- Xử lý validation và error handling
+
+# Test Strategy:
+- Unit test cho các component
+- Integration test với API
+- UI/UX testing trên các thiết bị khác nhau
+- Accessibility testing
+
+# Subtasks:
+## 1. Form Component Creation [done]
+### Dependencies: None
+### Description: Create React components for the issue reporting form, including fields for description, environment, and severity.
+### Details:
+Develop reusable React components for each form field, ensuring proper labeling and accessibility. Implement basic styling using Tailwind CSS.
+
+## 2. Form State Management and Validation [done]
+### Dependencies: None
+### Description: Implement form state management using React hooks (e.g., useState, useReducer) and handle form validation.
+### Details:
+Implement client-side validation for required fields and data types. Display appropriate error messages to the user. Consider using a form library like Formik or React Hook Form.
+
+## 3. API Integration for Report Submission [done]
+### Dependencies: None
+### Description: Integrate the frontend with the backend API to submit issue reports.
+### Details:
+Implement API calls to the backend endpoint for submitting reports. Handle successful submissions and error responses. Display appropriate feedback to the user.
+
+## 4. Responsive Design Implementation [done]
+### Dependencies: None
+### Description: Implement responsive design to ensure the form is usable on both mobile and desktop devices.
+### Details:
+Use Tailwind CSS responsive utilities to adjust the layout and styling of the form for different screen sizes. Test on various devices and browsers.
+
+## 5. Error Handling and User Feedback [done]
+### Dependencies: None
+### Description: Implement comprehensive error handling and provide clear feedback to the user.
+### Details:
+Handle API errors, validation errors, and unexpected errors gracefully. Display informative error messages to the user. Provide feedback on successful submissions.
+

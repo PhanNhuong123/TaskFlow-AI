@@ -1,0 +1,15 @@
+# Task ID: 50
+# Title: Xây dựng bảng Kanban tương tác với AI
+# Status: pending
+# Dependencies: 49
+# Priority: medium
+# Description: Phát triển bảng Kanban thông minh với drag & drop, tìm kiếm AI và bulk operations
+# Details:
+1. Implement drag & drop giữa các cột trạng thái
+2. Tích hợp AI search với understanding context
+3. Xây dựng hệ thống filter đa tiêu chí
+4. Implement bulk operations cho nhiều task
+5. Tích hợp với AI để gợi ý assignee và priority
+
+# Test Strategy:
+Test drag & drop, AI search, filtering và bulk operations trên bảng Kanban

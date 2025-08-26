@@ -1,0 +1,17 @@
+# Task ID: 13
+# Title: Setup React.js Frontend with Tailwind CSS
+# Status: pending
+# Dependencies: 11
+# Priority: high
+# Description: Set up a basic React.js frontend with Tailwind CSS for the issue reporting interface.
+# Details:
+1.  Create a new React.js project using Create React App: `npx create-react-app frontend --template tailwind`
+2.  Install Tailwind CSS: Follow the instructions on the Tailwind CSS website for Create React App.
+3.  Create basic components for issue reporting and display.
+4.  Set up routing using React Router: `npm install react-router-dom`
+
+# Test Strategy:
+1.  Start the React development server: `npm start`.
+2.  Verify that the React app is running correctly in the browser.
+3.  Check if Tailwind CSS styles are applied correctly.
+4.  Test basic routing functionality.

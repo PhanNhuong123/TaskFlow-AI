@@ -1,0 +1,39 @@
+# Task ID: 42
+# Title: Implement Middleware Validation
+# Status: pending
+# Dependencies: 41
+# Priority: medium
+# Description: Implement middleware for validating request bodies to ensure data integrity and security.
+# Details:
+1.  Create a `middleware` directory.
+2.  Create `validationMiddleware.js` inside the `middleware` directory.
+3.  Implement the validation middleware using a library like Joi:
+```javascript
+// middleware/validationMiddleware.js
+const Joi = require('joi');
+
+const reportSchema = Joi.object({
+  title: Joi.string().required(),
+  description: Joi.string().required(),
+  location: Joi.string(),
+});
+
+const validateReport = (req, res, next) => {
+  const { error } = reportSchema.validate(req.body);
+  if (error) {
+    return res.status(400).send(error.details[0].message);
+  }
+  next();
+};
+
+module.exports = { validateReport };
+```
+4.  Apply the middleware to the report routes:
+```javascript
+// routes/reportRoutes.js
+const { validateReport } = require('../middleware/validationMiddleware');
+router.post('/', validateReport, async (req, res) => { ... });
+```
+
+# Test Strategy:
+Send invalid data to the POST /reports endpoint and verify that the server returns a 400 status code with a validation error message.

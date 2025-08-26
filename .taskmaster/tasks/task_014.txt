@@ -1,0 +1,16 @@
+# Task ID: 14
+# Title: Implement Issue Reporting Feature
+# Status: pending
+# Dependencies: 11, 13
+# Priority: high
+# Description: Implement the Issue Reporting feature, allowing users to submit bug reports, difficulties, or progress updates.
+# Details:
+1.  Create a form in React.js for issue reporting with fields for description, environment, severity, and steps to reproduce.
+2.  Implement form validation to ensure required fields are filled.
+3.  Create an API endpoint in Node.js to handle issue submissions.
+4.  Send the form data from the frontend to the backend API endpoint.
+
+# Test Strategy:
+1.  Submit a valid issue report from the frontend.
+2.  Verify that the data is received correctly by the backend API.
+3.  Check if the data is stored in the Pinecone database.

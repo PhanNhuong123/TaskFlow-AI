@@ -1,0 +1,67 @@
+# Tách Server và Client thành các dự án riêng biệt
+
+## Mục tiêu
+Tách dự án hiện tại thành hai dự án độc lập: một cho server backend và một cho client frontend, để dễ dàng quản lý, phát triển và triển khai riêng biệt.
+
+## Yêu cầu kỹ thuật
+
+### Server Backend (AlPHA-Server)
+- Tách riêng thành thư mục `server/` hoặc dự án mới
+- Giữ nguyên tất cả logic backend: Express server, Pinecone service, API routes
+- Cấu hình CORS để cho phép client kết nối
+- Environment variables riêng biệt
+- Package.json riêng với dependencies backend
+- README.md riêng với hướng dẫn setup và chạy
+
+### Client Frontend (AlPHA-Client)  
+- Tách riêng thành thư mục `client/` hoặc dự án mới
+- Giữ nguyên React app với Tailwind CSS
+- Cấu hình proxy để kết nối với server
+- Environment variables riêng biệt
+- Package.json riêng với dependencies frontend
+- README.md riêng với hướng dẫn setup và chạy
+
+## Cấu trúc dự án mới
+
+```
+AlPHA/
+├── server/           # Backend project
+│   ├── package.json
+│   ├── src/
+│   ├── scripts/
+│   ├── docs/
+│   └── README.md
+├── client/           # Frontend project  
+│   ├── package.json
+│   ├── src/
+│   ├── public/
+│   └── README.md
+├── shared/           # Shared utilities (nếu cần)
+├── docker-compose.yml # Để chạy cả hai cùng lúc
+└── README.md         # Main project README
+```
+
+## Lợi ích
+- Dễ dàng phát triển và debug riêng biệt
+- Có thể triển khai server và client trên các server khác nhau
+- Team có thể làm việc song song trên frontend và backend
+- Dễ dàng scale từng phần riêng biệt
+- Quản lý dependencies và versions riêng biệt
+
+## Các bước thực hiện
+1. Tạo cấu trúc thư mục mới
+2. Di chuyển code server vào thư mục server/
+3. Di chuyển code client vào thư mục client/
+4. Cập nhật package.json cho từng dự án
+5. Cập nhật import paths và cấu hình
+6. Tạo scripts để chạy riêng biệt
+7. Tạo docker-compose để chạy cả hai
+8. Cập nhật documentation
+9. Test cả hai dự án hoạt động độc lập
+
+## Kết quả mong đợi
+- Server có thể chạy độc lập trên port 3001
+- Client có thể chạy độc lập trên port 3000
+- Cả hai có thể giao tiếp qua API
+- Mỗi dự án có thể được phát triển và triển khai riêng biệt
+- Documentation rõ ràng cho từng dự án

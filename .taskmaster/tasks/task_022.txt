@@ -1,0 +1,15 @@
+# Task ID: 22
+# Title: Implement Issue Categorization and Prioritization
+# Status: pending
+# Dependencies: 17
+# Priority: low
+# Description: Implement the functionality to allow managers to categorize and prioritize issues.
+# Details:
+1.  Add fields for severity (high, medium, low) and priority to the issue report.
+2.  Implement UI elements for managers to set the severity and priority of issues.
+3.  Store the severity and priority information in Pinecone.
+
+# Test Strategy:
+1.  Submit an issue report.
+2.  Set the severity and priority of the issue as a manager.
+3.  Verify that the severity and priority information is stored in Pinecone.

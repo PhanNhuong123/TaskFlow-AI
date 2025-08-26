@@ -1,0 +1,17 @@
+# Task ID: 26
+# Title: Develop Mobile Applications
+# Status: pending
+# Dependencies: 13, 20
+# Priority: low
+# Description: Develop mobile applications (iOS, Android) for updating and tracking issues on the go.
+# Details:
+1.  Choose a mobile development framework (e.g., React Native, Flutter).
+2.  Implement the UI for issue reporting and tracking.
+3.  Implement the API calls to the backend.
+4.  Test the mobile applications on different devices.
+
+# Test Strategy:
+1.  Install the mobile applications on different devices.
+2.  Submit an issue report from the mobile application.
+3.  Verify that the issue report is stored in Pinecone.
+4.  Check if the issue can be tracked from the mobile application.

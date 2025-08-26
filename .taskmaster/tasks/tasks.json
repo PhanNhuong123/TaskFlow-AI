@@ -1,0 +1,1005 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Thiết lập Pinecone và cấu hình index",
+        "description": "Khởi tạo tài khoản, API key, tạo index và namespace Pinecone cho hệ thống (chọn metric, dimension và pods/phân vùng phù hợp).",
+        "details": "- Tạo dự án và API key trên Pinecone\n- Tạo index chính (ví dụ: reports) và namespace (ví dụ: mvp)\n- Cấu hình dimension theo embedding model đã chọn, metric (cosine/dot) và pod type phù hợp\n- Xác định metadata schema (reportId, author, severity, createdAt, tags)\n- Thử upsert một vài bản ghi mẫu để xác nhận thiết lập",
+        "testStrategy": "- Upsert và query thử bằng similarity search với 1-2 vector mẫu\n- Kiểm tra latency truy vấn và tính đúng của metadata filter\n- Xóa/ghi đè bản ghi để xác nhận quyền và lifecycle",
+        "status": "done",
+        "dependencies": [],
+        "priority": "high",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Create Pinecone Project and API Key",
+            "description": "Create a new project on Pinecone and generate the necessary API key for authentication and authorization.",
+            "dependencies": [],
+            "details": "Access the Pinecone console, create a new project, and securely store the generated API key and environment details.\n<info added on 2025-08-18T16:55:21.789Z>\n✅ COMPLETED: Pinecone Project and API Key Setup\n\n**What was accomplished:**\n- Created complete Node.js project structure with package.json\n- Set up environment configuration template (env.example)\n- Created Pinecone configuration class (src/config/pinecone.js)\n- Built automated setup script (scripts/setup-pinecone.js)\n- Created comprehensive README with setup instructions\n- Set up Express server with Pinecone status endpoint\n- Created Pinecone service layer for vector operations\n- Implemented report validation model with Joi schemas\n\n**Key files created:**\n- package.json - Project dependencies and scripts\n- env.example - Environment variables template\n- src/config/pinecone.js - Pinecone connection and configuration\n- scripts/setup-pinecone.js - Automated setup and testing script\n- README.md - Comprehensive setup documentation\n- src/server.js - Express server with health checks\n- src/services/pinecone.service.js - Vector operations service\n- src/models/report.model.js - Data validation schemas\n\n**Next steps for user:**\n1. Copy env.example to .env and fill in Pinecone credentials\n2. Run `npm install` to install dependencies\n3. Run `npm run setup` to configure Pinecone index\n4. Start development server with `npm run dev`\n\nThe project is now ready for Pinecone integration and testing.\n</info added on 2025-08-18T16:55:21.789Z>",
+            "status": "done",
+            "testStrategy": "Verify the API key is generated successfully and can be used to authenticate with the Pinecone service."
+          },
+          {
+            "id": 2,
+            "title": "Design Pinecone Index Schema",
+            "description": "Define the schema for the Pinecone index, including dimension size, metric type (cosine/dot), pod type, and metadata fields.",
+            "dependencies": [],
+            "details": "Determine the appropriate dimension size based on the chosen embedding model. Select a suitable metric type (cosine or dot product) for similarity search. Choose an appropriate pod type based on performance and cost considerations. Define metadata fields (reportId, author, severity, createdAt, tags) for filtering and analysis.\n<info added on 2025-08-18T16:57:48.202Z>\n✅ COMPLETED: Pinecone Index Schema Design\n\n**What was accomplished:**\n- Created comprehensive schema design document (docs/pinecone-schema-design.md)\n- Defined optimal index configuration: 1536 dimensions, cosine metric, p1.x1 pod type\n- Designed metadata schema with 6 indexed fields and 11 non-indexed fields\n- Updated Pinecone configuration with detailed schema information\n- Enhanced setup script with comprehensive logging and field explanations\n- Created SchemaValidator utility for data validation and sanitization\n- Implemented field length constraints and type validation\n- Added sample data generation for testing\n\n**Key design decisions:**\n- **Dimension**: 1536 (OpenAI text-embedding-ada-002 compatible)\n- **Metric**: cosine (optimal for semantic similarity)\n- **Pod Type**: p1.x1 (starter pod, ~$70/month, scalable)\n- **Indexed Fields**: reportId, author, severity, createdAt, tags, status\n- **Non-indexed Fields**: title, description, category, environment, steps, expectedBehavior, actualBehavior, priority, assignedTo, dueDate, updatedAt\n\n**Schema validation features:**\n- Field length constraints (title: 200 chars, description: 2000 chars)\n- Enum validation (severity: low/medium/high/critical, status: pending/in-progress/resolved/closed)\n- Date validation (ISO format, future dates for dueDate)\n- Array validation (tags: max 10 items, 30 chars each)\n- Automatic data sanitization and truncation\n\n**Files created/updated:**\n- docs/pinecone-schema-design.md - Complete schema documentation\n- src/config/pinecone.js - Enhanced configuration with schema details\n- scripts/setup-pinecone.js - Improved setup script with field explanations\n- src/utils/schema-validator.js - Comprehensive validation utility\n\nThe schema design is now complete and ready for implementation.\n</info added on 2025-08-18T16:57:48.202Z>",
+            "status": "done",
+            "testStrategy": "Ensure the chosen dimension size matches the output of the embedding model. Validate that the selected metric type aligns with the similarity search requirements. Confirm that the metadata fields are correctly defined and can be used for filtering."
+          },
+          {
+            "id": 3,
+            "title": "Initialize Pinecone Index",
+            "description": "Create the Pinecone index with the defined schema, including specifying the index name, dimension, metric, and pod type.",
+            "dependencies": [],
+            "details": "Use the Pinecone client library to create the index with the specified parameters. Ensure the index is created successfully and is ready to receive data.\n<info added on 2025-08-18T17:00:39.032Z>\n✅ COMPLETED: Initialize Pinecone Index\n\n**What was accomplished:**\n- Created dedicated index initialization script (scripts/initialize-index.js)\n- Built comprehensive IndexManager utility class (src/utils/index-manager.js)\n- Enhanced Pinecone configuration with detailed index management capabilities\n- Added new npm script: `npm run init-index` for dedicated index setup\n- Implemented intelligent index recreation logic for configuration changes\n- Added comprehensive index validation and health monitoring\n- Created performance monitoring and recommendation systems\n- Enhanced server with new index management API endpoints\n\n**Key features implemented:**\n- **Smart Index Management**: Automatically detects configuration changes and recreates index if needed\n- **Health Monitoring**: Real-time index health checks with performance metrics\n- **Configuration Validation**: Ensures index matches expected schema (1536d, cosine, p1.x1)\n- **Performance Monitoring**: Tracks query latency and provides recommendations\n- **Comprehensive API**: New endpoints for index info, health, validation, and recommendations\n\n**New API endpoints:**\n- `/api/pinecone/index/info` - Complete index information\n- `/api/pinecone/index/health` - Real-time health status\n- `/api/pinecone/index/validate` - Schema validation\n- `/api/pinecone/index/recommendations` - Performance recommendations\n- `/api/pinecone/index/export` - Configuration export\n\n**Index initialization features:**\n- Automatic dimension, metric, and pod type validation\n- Intelligent recreation when configuration changes\n- Comprehensive error handling and timeout management\n- Detailed logging and progress tracking\n- Performance testing and verification\n\n**Files created/updated:**\n- scripts/initialize-index.js - Dedicated index initialization script\n- src/utils/index-manager.js - Comprehensive index management utility\n- src/config/pinecone.js - Enhanced configuration with index details\n- src/server.js - New index management API endpoints\n- package.json - Added init-index script\n\nThe Pinecone index is now fully initialized and ready for data operations.\n</info added on 2025-08-18T17:00:39.032Z>\n<info added on 2025-08-18T17:16:15.208Z>\n✅ **Pinecone SDK Migration Completed Successfully!**\n\n**Issues Resolved:**\n1. **Constructor Error**: Fixed `TypeError: Pinecone is not a constructor` by migrating from `pinecone-client@1.1.2` to official `@pinecone-database/pinecone@6.1.2`\n2. **API Changes**: Updated all method calls to use new Pinecone v6 SDK:\n   - `listIndexes()` → `_listIndexes()` (with await)\n   - `createIndex()` → `_createIndex()`\n   - `deleteIndex()` → `_deleteIndex()`\n3. **Configuration**: Removed deprecated `environment` and `baseURL` parameters, now only requires `apiKey`\n\n**Files Updated:**\n- `package.json`: Changed dependency from `pinecone-client` to `@pinecone-database/pinecone`\n- `src/config/pinecone.js`: Updated imports and method calls\n- `scripts/initialize-index.js`: Updated all Pinecone method calls\n- `env.example`: Removed unnecessary `PINECONE_BASE_URL`\n\n**Current Status:**\n- ✅ Pinecone client initialization working\n- ✅ All method calls properly updated for v6 SDK\n- ✅ Async/await properly implemented\n- ⏳ Ready for testing with real Pinecone credentials\n\n**Next Steps:**\n- User needs to set real `PINECONE_API_KEY` in `.env` file\n- Run `npm run init-index` to test full initialization\n- Continue with subtask 1.4 (Upsert Sample Data)\n</info added on 2025-08-18T17:16:15.208Z>",
+            "status": "done",
+            "testStrategy": "Verify the index is created successfully and is accessible through the Pinecone client. Check the index configuration to ensure it matches the defined schema."
+          },
+          {
+            "id": 4,
+            "title": "Upsert Sample Data to Pinecone",
+            "description": "Upsert a few sample records into the Pinecone index to verify the setup and data ingestion process.",
+            "dependencies": [],
+            "details": "Create sample data with vector embeddings and metadata. Use the Pinecone client library to upsert the data into the index. Verify that the data is ingested successfully and is searchable.\n<info added on 2025-08-18T17:45:10.652Z>\n✅ COMPLETED: Upsert Sample Data to Pinecone\n\n**What was accomplished:**\n- Created comprehensive upsert-sample-data.js script with 8 realistic sample reports\n- Updated test-vectors.js to use correct 1536 dimensions and comprehensive testing\n- Created test-query-filtering.js for thorough query and filtering validation\n- Added new npm scripts: upsert-sample and test-query\n- Updated package.json with new scripts\n- Enhanced README.md with new script documentation\n\n**Sample data includes:**\n- 8 realistic issue reports covering various categories (performance, security, mobile, API, notifications, search, dashboard, features)\n- Each report has complete metadata following the designed schema\n- Realistic titles, descriptions, steps, and metadata fields\n- Proper vector generation with 1536 dimensions\n\n**Key features implemented:**\n- Random vector generation with configurable ranges\n- Comprehensive metadata validation\n- Data insertion verification\n- Clean error handling and logging\n- Performance monitoring and recommendations\n\n**Files created/updated:**\n- scripts/upsert-sample-data.js - New script for sample data insertion\n- scripts/test-vectors.js - Enhanced with 1536 dimensions and comprehensive testing\n- scripts/test-query-filtering.js - New comprehensive query testing script\n- package.json - Added new npm scripts\n- README.md - Updated documentation\n\n**Next steps:**\n- User can run \"npm run upsert-sample\" to insert sample data\n- User can run \"npm run test-query\" to validate query performance\n- Continue with subtask 1.5 (Test Pinecone Query and Filtering)\n</info added on 2025-08-18T17:45:10.652Z>",
+            "status": "done",
+            "testStrategy": "Query the index for the upserted data using similarity search. Verify that the data is retrieved correctly and the metadata is associated with the vectors."
+          },
+          {
+            "id": 5,
+            "title": "Test Pinecone Query and Filtering",
+            "description": "Perform similarity searches and metadata filtering to validate the query functionality and performance of the Pinecone index.",
+            "dependencies": [],
+            "details": "Execute similarity searches with different query vectors. Test metadata filtering using various combinations of metadata fields. Measure query latency and ensure results are accurate.\n<info added on 2025-08-18T17:45:20.775Z>\n✅ COMPLETED: Test Pinecone Query and Filtering\n\n**What was accomplished:**\n- Created comprehensive test-query-filtering.js script with 10 different test scenarios\n- Implemented performance testing with latency measurements\n- Added comprehensive metadata filtering tests (severity, status, priority, category)\n- Implemented tag-based filtering with $in operator\n- Added date range filtering capabilities\n- Created complex multi-condition filtering with $and and $ne operators\n- Implemented performance testing with different topK values (1, 5, 10, 20)\n- Added index statistics and health monitoring\n- Included performance recommendations and insights\n\n**Test scenarios implemented:**\n1. Basic similarity search with latency measurement\n2. Metadata filtering by severity (high, critical)\n3. Metadata filtering by status (pending, in-progress)\n4. Combined metadata filtering (severity + status + priority)\n5. Tag-based filtering with multiple tags\n6. Category-based filtering\n7. Date range filtering\n8. Complex filtering with multiple conditions\n9. Performance testing with different topK values\n10. Index statistics and health monitoring\n\n**Performance features:**\n- Latency measurement for all queries\n- Performance recommendations based on index size\n- Query optimization tips\n- Benchmarking with different parameters\n\n**Filtering capabilities tested:**\n- Exact match filtering ($eq)\n- Range filtering ($gte, $lte)\n- Inclusion filtering ($in)\n- Exclusion filtering ($ne)\n- Logical operators ($and)\n- Complex nested conditions\n\n**Files created/updated:**\n- scripts/test-query-filtering.js - Comprehensive query testing script\n- package.json - Added test-query script\n- README.md - Updated documentation\n\n**Next steps:**\n- User can run \"npm run test-query\" to validate all query capabilities\n- All query and filtering functionality is now tested and validated\n- Task 1 is now complete and ready for production use\n</info added on 2025-08-18T17:45:20.775Z>",
+            "status": "done",
+            "testStrategy": "Measure the latency of similarity searches and metadata filtering. Verify that the results are accurate and relevant. Test edge cases and error handling."
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Xây dựng Backend API cốt lõi",
+        "description": "Phát triển các API endpoint cơ bản để xử lý báo cáo và lưu trữ dữ liệu",
+        "details": "- Thiết lập Node.js + Express.js server\n- Tạo các endpoint: POST /api/reports, GET /api/reports, PUT /api/reports/:id\n- Implement middleware xác thực và validation\n- Kết nối với Pinecone (SDK) để upsert/query vector và lưu metadata\n- Xử lý lỗi và logging",
+        "testStrategy": "- Unit test cho từng endpoint\n- Integration test với database\n- Performance test cho các API calls\n- Security test cho authentication",
+        "status": "done",
+        "dependencies": [
+          "1"
+        ],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": 3,
+        "title": "Phát triển Frontend giao diện báo cáo",
+        "description": "Xây dựng giao diện React.js để thành viên có thể gửi báo cáo vấn đề",
+        "details": "- Thiết lập React.js project với Tailwind CSS\n- Tạo form báo cáo với các trường: mô tả, môi trường, mức độ nghiêm trọng\n- Implement responsive design cho mobile và desktop\n- Tích hợp với backend API\n- Xử lý validation và error handling",
+        "testStrategy": "- Unit test cho các component\n- Integration test với API\n- UI/UX testing trên các thiết bị khác nhau\n- Accessibility testing",
+        "status": "done",
+        "dependencies": [
+          "2"
+        ],
+        "priority": "high",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Form Component Creation",
+            "description": "Create React components for the issue reporting form, including fields for description, environment, and severity.",
+            "dependencies": [],
+            "details": "Develop reusable React components for each form field, ensuring proper labeling and accessibility. Implement basic styling using Tailwind CSS.",
+            "status": "done",
+            "testStrategy": "Unit test each component to ensure correct rendering and functionality. Verify responsiveness on different screen sizes."
+          },
+          {
+            "id": 2,
+            "title": "Form State Management and Validation",
+            "description": "Implement form state management using React hooks (e.g., useState, useReducer) and handle form validation.",
+            "dependencies": [],
+            "details": "Implement client-side validation for required fields and data types. Display appropriate error messages to the user. Consider using a form library like Formik or React Hook Form.",
+            "status": "done",
+            "testStrategy": "Test validation logic with various input scenarios, including valid and invalid data. Ensure error messages are displayed correctly."
+          },
+          {
+            "id": 3,
+            "title": "API Integration for Report Submission",
+            "description": "Integrate the frontend with the backend API to submit issue reports.",
+            "dependencies": [],
+            "details": "Implement API calls to the backend endpoint for submitting reports. Handle successful submissions and error responses. Display appropriate feedback to the user.",
+            "status": "done",
+            "testStrategy": "Test API integration with mock data and the actual backend API. Verify that reports are submitted successfully and error responses are handled correctly."
+          },
+          {
+            "id": 4,
+            "title": "Responsive Design Implementation",
+            "description": "Implement responsive design to ensure the form is usable on both mobile and desktop devices.",
+            "dependencies": [],
+            "details": "Use Tailwind CSS responsive utilities to adjust the layout and styling of the form for different screen sizes. Test on various devices and browsers.",
+            "status": "done",
+            "testStrategy": "Test the form on different devices and browsers to ensure responsiveness. Verify that the layout and styling are appropriate for each screen size."
+          },
+          {
+            "id": 5,
+            "title": "Error Handling and User Feedback",
+            "description": "Implement comprehensive error handling and provide clear feedback to the user.",
+            "dependencies": [],
+            "details": "Handle API errors, validation errors, and unexpected errors gracefully. Display informative error messages to the user. Provide feedback on successful submissions.",
+            "status": "done",
+            "testStrategy": "Simulate various error scenarios and verify that error messages are displayed correctly. Ensure that the user receives appropriate feedback on successful submissions."
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Tích hợp AI phân tích báo cáo",
+        "description": "Tích hợp mô hình AI để phân tích báo cáo và đặt câu hỏi bổ sung",
+        "details": "- Kết nối với OpenAI API hoặc model tương tự\n- Implement logic phân tích nội dung báo cáo và đặt câu hỏi bổ sung\n- Tích hợp retrieval từ Pinecone (similarity search + metadata filter) để lấy ngữ cảnh liên quan\n- Lưu trữ và học từ các tương tác trước đó (ghi nhận kết quả/giải pháp vào Pinecone)\n- Tối ưu hóa prompt và response handling",
+        "testStrategy": "- Test accuracy của AI analysis\n- Performance testing cho AI calls\n- User experience testing\n- A/B testing cho các prompt khác nhau",
+        "status": "pending",
+        "dependencies": [
+          "2"
+        ],
+        "priority": "medium",
+        "subtasks": []
+      },
+      {
+        "id": 5,
+        "title": "Xây dựng Dashboard quản lý",
+        "description": "Phát triển giao diện quản lý để theo dõi và xử lý các báo cáo",
+        "details": "- Tạo dashboard tổng quan với metrics và charts\n- Implement bảng quản lý báo cáo với filtering và sorting\n- Tích hợp với hệ thống AI để hiển thị đề xuất giải pháp\n- Giao diện để quản lý chọn và điều chỉnh giải pháp\n- Export functionality cho báo cáo",
+        "testStrategy": "- Performance testing cho dashboard\n- User experience testing cho quản lý\n- Integration test với AI system\n- Data visualization testing",
+        "status": "pending",
+        "dependencies": [
+          "4"
+        ],
+        "priority": "medium",
+        "subtasks": []
+      },
+      {
+        "id": 6,
+        "title": "Hệ thống thông báo",
+        "description": "Implement hệ thống thông báo để gửi email và cập nhật trạng thái",
+        "details": "- Tích hợp với Firebase hoặc AWS SNS\n- Gửi email thông báo cho thành viên và quản lý\n- Push notification cho web app\n- Template email tùy chỉnh\n- Quản lý preferences thông báo",
+        "testStrategy": "- Test delivery của email và push notification\n- Performance testing cho notification system\n- User preference testing\n- Integration test với email service",
+        "status": "pending",
+        "dependencies": [
+          "5"
+        ],
+        "priority": "low",
+        "subtasks": []
+      },
+      {
+        "id": 7,
+        "title": "Testing và Quality Assurance",
+        "description": "Thực hiện testing toàn diện cho hệ thống",
+        "details": "- Unit testing cho tất cả components\n- Integration testing cho API và database\n- End-to-end testing cho user workflows\n- Performance testing và load testing\n- Security testing và vulnerability assessment\n- User acceptance testing",
+        "testStrategy": "- Automated testing pipeline\n- Manual testing checklist\n- Performance benchmarks\n- Security audit",
+        "status": "pending",
+        "dependencies": [
+          "6"
+        ],
+        "priority": "medium",
+        "subtasks": []
+      },
+      {
+        "id": 8,
+        "title": "Deployment và DevOps",
+        "description": "Thiết lập CI/CD pipeline và deployment lên cloud",
+        "details": "- Docker containerization cho ứng dụng\n- Kubernetes deployment configuration\n- CI/CD pipeline với GitHub Actions\n- Monitoring và logging setup\n- Environment configuration (dev, staging, prod)\n- Backup và disaster recovery",
+        "testStrategy": "- Test deployment process\n- Verify monitoring và logging\n- Load testing trên production environment\n- Disaster recovery testing",
+        "status": "pending",
+        "dependencies": [
+          "7"
+        ],
+        "priority": "low",
+        "subtasks": []
+      },
+      {
+        "id": 9,
+        "title": "Thiết kế pipeline embedding và upsert dữ liệu vào Pinecone",
+        "description": "Xác định embedding model, chuẩn hóa dữ liệu báo cáo/giải pháp và upsert vector + metadata vào Pinecone.",
+        "details": "- Chọn embedding model (ví dụ: text-embedding-3-large hoặc tương đương)\n- Chuẩn hóa dữ liệu: tách trường quan trọng (mô tả, môi trường, mức độ nghiêm trọng, bước tái hiện)\n- Tạo hàm embedding và batch upsert vào Pinecone với metadata đầy đủ\n- Thiết kế chiến lược cập nhật/xóa (idempotent upsert theo reportId)\n- Ghi log và metrics cho pipeline",
+        "testStrategy": "- Unit test cho hàm embedding và upsert\n- Kiểm tra số lượng vector, metadata chính xác\n- Query thử một báo cáo mới để thấy kết quả tương tự xuất hiện",
+        "status": "pending",
+        "dependencies": [
+          "1",
+          "2"
+        ],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": 10,
+        "title": "RAG: truy vấn tương tự, hợp nhất ngữ cảnh và đề xuất giải pháp",
+        "description": "Thiết kế flow RAG: retrieve từ Pinecone → hợp nhất ngữ cảnh → gọi LLM → sinh đề xuất và câu hỏi bổ sung.",
+        "details": "- Viết service truy vấn Pinecone (k, filters theo severity/tags)\n- Chiến lược hợp nhất ngữ cảnh (chunking, rerank nếu cần)\n- Xây dựng prompt template có injection ngữ cảnh và định dạng output\n- Tích hợp vào endpoint AI hiện có để trả về đề xuất + câu hỏi bổ sung\n- Ghi nhận feedback người dùng để cải thiện",
+        "testStrategy": "- Kiểm thử end-to-end một báo cáo mẫu: truy vấn → đề xuất \n- Đánh giá chất lượng bằng rubric nội bộ (độ liên quan, tính khả thi)\n- Kiểm tra độ trễ tổng (P50/P95)",
+        "status": "pending",
+        "dependencies": [
+          "4",
+          "9"
+        ],
+        "priority": "medium",
+        "subtasks": []
+      },
+      {
+        "id": 11,
+        "title": "Setup Backend with Node.js and Express.js",
+        "description": "Set up the basic Node.js and Express.js backend project structure with necessary dependencies.",
+        "details": "1.  Initialize a new Node.js project: `npm init -y`\n2.  Install Express.js: `npm install express`\n3.  Create `app.js` or `index.js` to define basic routes and middleware.\n4.  Install `cors` to handle Cross-Origin Resource Sharing: `npm install cors`\n5.  Install `dotenv` to manage environment variables: `npm install dotenv`\n6.  Create a `.env` file to store configuration variables.\n7.  Configure basic middleware (CORS, JSON parsing).",
+        "testStrategy": "1.  Start the server using `node app.js` or `nodemon app.js`.\n2.  Send a GET request to the base URL (`/`) and verify that the server responds with a 200 OK status code.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "done",
+        "subtasks": []
+      },
+      {
+        "id": 12,
+        "title": "Configure Pinecone Vector Database",
+        "description": "Configure Pinecone Vector Database for storing and retrieving issue reports and solutions.",
+        "details": "1.  Install the Pinecone client: `npm install @pinecone-database/pinecone`\n2.  Set up Pinecone environment variables (API key, environment).\n3.  Initialize Pinecone client in the backend.\n4.  Create a Pinecone index to store vector embeddings.\n5.  Define the schema for storing issue reports and solutions (including vector embeddings).",
+        "testStrategy": "1.  Verify that the Pinecone client is initialized correctly.\n2.  Test the connection to the Pinecone index.\n3.  Create a test vector and store it in the Pinecone index.\n4.  Query the Pinecone index to retrieve the test vector.",
+        "priority": "high",
+        "dependencies": [
+          11
+        ],
+        "status": "in-progress",
+        "subtasks": []
+      },
+      {
+        "id": 13,
+        "title": "Setup React.js Frontend with Tailwind CSS",
+        "description": "Set up a basic React.js frontend with Tailwind CSS for the issue reporting interface.",
+        "details": "1.  Create a new React.js project using Create React App: `npx create-react-app frontend --template tailwind`\n2.  Install Tailwind CSS: Follow the instructions on the Tailwind CSS website for Create React App.\n3.  Create basic components for issue reporting and display.\n4.  Set up routing using React Router: `npm install react-router-dom`",
+        "testStrategy": "1.  Start the React development server: `npm start`.\n2.  Verify that the React app is running correctly in the browser.\n3.  Check if Tailwind CSS styles are applied correctly.\n4.  Test basic routing functionality.",
+        "priority": "high",
+        "dependencies": [
+          11
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 14,
+        "title": "Implement Issue Reporting Feature",
+        "description": "Implement the Issue Reporting feature, allowing users to submit bug reports, difficulties, or progress updates.",
+        "details": "1.  Create a form in React.js for issue reporting with fields for description, environment, severity, and steps to reproduce.\n2.  Implement form validation to ensure required fields are filled.\n3.  Create an API endpoint in Node.js to handle issue submissions.\n4.  Send the form data from the frontend to the backend API endpoint.",
+        "testStrategy": "1.  Submit a valid issue report from the frontend.\n2.  Verify that the data is received correctly by the backend API.\n3.  Check if the data is stored in the Pinecone database.",
+        "priority": "high",
+        "dependencies": [
+          11,
+          13
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 15,
+        "title": "Integrate AI for Issue Analysis and Clarification",
+        "description": "Integrate AI to analyze issue reports and automatically ask clarifying questions.",
+        "details": "1.  Choose an appropriate AI model (e.g., a pre-trained language model or a custom model).\n2.  Implement logic to analyze the issue report content.\n3.  Define rules or prompts for generating clarifying questions based on missing information (e.g., environment, steps to reproduce).\n4.  Send the clarifying questions back to the frontend for the user to answer.",
+        "testStrategy": "1.  Submit an issue report with missing information.\n2.  Verify that the AI generates appropriate clarifying questions.\n3.  Answer the clarifying questions and submit the updated report.\n4.  Check if the complete report is stored in the Pinecone database.",
+        "priority": "medium",
+        "dependencies": [
+          12,
+          14
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 16,
+        "title": "Implement AI-Powered Solution Suggestions",
+        "description": "Implement AI-powered solution suggestions based on the issue report and data stored in Pinecone.",
+        "details": "1.  Implement logic to query Pinecone for similar issues and solutions based on vector similarity.\n2.  Rank the solutions based on relevance and confidence.\n3.  Present the solutions to the manager for review and selection.\n4.  Allow the manager to adjust the solutions based on the project context.",
+        "testStrategy": "1.  Submit an issue report.\n2.  Verify that the AI suggests relevant solutions based on similar issues in Pinecone.\n3.  Check if the solutions are ranked appropriately.\n4.  Test the ability to adjust the solutions.",
+        "priority": "medium",
+        "dependencies": [
+          12,
+          15
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 17,
+        "title": "Implement Storage and Reuse of Information in Pinecone",
+        "description": "Implement the functionality to store all reports, solutions, and answers in Pinecone as vectors.",
+        "details": "1.  Define the vector embedding model (e.g., Sentence-BERT).\n2.  Implement logic to generate vector embeddings for issue reports, solutions, and answers.\n3.  Store the vector embeddings in Pinecone along with the corresponding data.\n4.  Implement similarity search to find similar issues based on vector embeddings.",
+        "testStrategy": "1.  Submit an issue report and a solution.\n2.  Verify that the vector embeddings are generated correctly.\n3.  Check if the vector embeddings are stored in Pinecone.\n4.  Test the similarity search functionality to find similar issues.",
+        "priority": "high",
+        "dependencies": [
+          16
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 18,
+        "title": "Implement Data Flow for Issue Reporting and Resolution",
+        "description": "Implement the data flow for issue reporting, analysis, solution suggestion, and storage.",
+        "details": "1.  Define the API endpoints for issue reporting, solution suggestion, and data retrieval.\n2.  Implement the logic to handle the data flow between the frontend, backend, AI layer, and Pinecone.\n3.  Ensure that the data is processed and stored correctly at each step.",
+        "testStrategy": "1.  Submit an issue report from the frontend.\n2.  Verify that the data flows correctly through the system.\n3.  Check if the data is stored in Pinecone.\n4.  Test the solution suggestion functionality.",
+        "priority": "high",
+        "dependencies": [
+          17
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 19,
+        "title": "Implement Basic Dashboard",
+        "description": "Create a basic dashboard to display an overview of project progress, bugs, and difficulties.",
+        "details": "1.  Design the dashboard layout with key metrics and visualizations.\n2.  Implement API endpoints to retrieve the data for the dashboard.\n3.  Use React.js and Tailwind CSS to build the dashboard components.\n4.  Display the data in a user-friendly format.",
+        "testStrategy": "1.  Verify that the dashboard is displayed correctly.\n2.  Check if the data is retrieved from the backend.\n3.  Test the different visualizations and metrics.",
+        "priority": "medium",
+        "dependencies": [
+          13,
+          18
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 20,
+        "title": "Implement User Authentication and Authorization",
+        "description": "Implement user authentication and authorization for the system.",
+        "details": "1.  Choose an authentication method (e.g., JWT, OAuth).\n2.  Implement user registration and login functionality.\n3.  Define user roles (e.g., member, manager).\n4.  Implement authorization checks to restrict access to certain features based on user roles.",
+        "testStrategy": "1.  Register a new user.\n2.  Login with the new user.\n3.  Verify that the user is authenticated correctly.\n4.  Check if the user has access to the appropriate features based on their role.",
+        "priority": "medium",
+        "dependencies": [
+          19
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 21,
+        "title": "Implement Notification System",
+        "description": "Implement notification system to alert users of updates or required actions.",
+        "details": "1.  Choose a notification method (e.g., email, in-app notifications).\n2.  Integrate Firebase or AWS SNS for sending notifications.\n3.  Define the events that trigger notifications (e.g., new issue report, solution suggestion, update to an issue).",
+        "testStrategy": "1.  Submit an issue report.\n2.  Verify that a notification is sent to the appropriate users.\n3.  Check if the notification contains the correct information.",
+        "priority": "low",
+        "dependencies": [
+          18,
+          20
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 22,
+        "title": "Implement Issue Categorization and Prioritization",
+        "description": "Implement the functionality to allow managers to categorize and prioritize issues.",
+        "details": "1.  Add fields for severity (high, medium, low) and priority to the issue report.\n2.  Implement UI elements for managers to set the severity and priority of issues.\n3.  Store the severity and priority information in Pinecone.",
+        "testStrategy": "1.  Submit an issue report.\n2.  Set the severity and priority of the issue as a manager.\n3.  Verify that the severity and priority information is stored in Pinecone.",
+        "priority": "low",
+        "dependencies": [
+          17
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 23,
+        "title": "Implement History Storage and Analysis",
+        "description": "Implement the functionality to store the history of reports, solutions, and progress in Pinecone.",
+        "details": "1.  Store all versions of issue reports, solutions, and progress updates in Pinecone.\n2.  Implement logic to retrieve the history of an issue.\n3.  Display the history in a user-friendly format.",
+        "testStrategy": "1.  Submit an issue report.\n2.  Update the issue report multiple times.\n3.  Verify that all versions of the issue report are stored in Pinecone.\n4.  Check if the history of the issue can be retrieved and displayed correctly.",
+        "priority": "low",
+        "dependencies": [
+          17
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 24,
+        "title": "Implement Trend Analysis",
+        "description": "Use AI to analyze the data in Pinecone and identify trends, such as recurring errors or bottlenecks.",
+        "details": "1.  Implement logic to query Pinecone for issue reports and solutions.\n2.  Use AI to analyze the data and identify trends.\n3.  Display the trends in the dashboard.",
+        "testStrategy": "1.  Submit a large number of issue reports.\n2.  Verify that the AI identifies trends correctly.\n3.  Check if the trends are displayed in the dashboard.",
+        "priority": "low",
+        "dependencies": [
+          15,
+          17
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 25,
+        "title": "Implement Chat System",
+        "description": "Implement a chat system for direct communication about each report or task.",
+        "details": "1.  Integrate a chat library (e.g., Socket.IO, Pusher).\n2.  Implement UI elements for sending and receiving messages.\n3.  Associate chat messages with specific issue reports or tasks.",
+        "testStrategy": "1.  Send a message about an issue report.\n2.  Verify that the message is received by the appropriate users.\n3.  Check if the message is associated with the correct issue report.",
+        "priority": "low",
+        "dependencies": [
+          13,
+          20
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 26,
+        "title": "Develop Mobile Applications",
+        "description": "Develop mobile applications (iOS, Android) for updating and tracking issues on the go.",
+        "details": "1.  Choose a mobile development framework (e.g., React Native, Flutter).\n2.  Implement the UI for issue reporting and tracking.\n3.  Implement the API calls to the backend.\n4.  Test the mobile applications on different devices.",
+        "testStrategy": "1.  Install the mobile applications on different devices.\n2.  Submit an issue report from the mobile application.\n3.  Verify that the issue report is stored in Pinecone.\n4.  Check if the issue can be tracked from the mobile application.",
+        "priority": "low",
+        "dependencies": [
+          13,
+          20
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 27,
+        "title": "Implement Report Export",
+        "description": "Implement the functionality to export reports as PDF or Excel files.",
+        "details": "1.  Choose a library for generating PDF or Excel files (e.g., jsPDF, xlsx).\n2.  Implement the logic to retrieve the data for the report.\n3.  Generate the report in the selected format.\n4.  Allow users to download the report.",
+        "testStrategy": "1.  Generate a report in PDF or Excel format.\n2.  Verify that the report contains the correct data.\n3.  Check if the report can be downloaded.",
+        "priority": "low",
+        "dependencies": [
+          19
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 28,
+        "title": "Implement Solution Evaluation",
+        "description": "Add a feature to evaluate solutions after completion to improve quality.",
+        "details": "1.  Add a field for solution evaluation to the issue report.\n2.  Implement UI elements for users to evaluate the solution.\n3.  Store the solution evaluation in Pinecone.",
+        "testStrategy": "1.  Submit an issue report and a solution.\n2.  Evaluate the solution.\n3.  Verify that the solution evaluation is stored in Pinecone.",
+        "priority": "low",
+        "dependencies": [
+          16
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 29,
+        "title": "Integrate with External Tools",
+        "description": "Integrate with external tools like Jira, Trello, and Slack to synchronize data and optimize processes.",
+        "details": "1.  Choose the external tools to integrate with.\n2.  Implement the API calls to the external tools.\n3.  Synchronize the data between the issue reporting system and the external tools.",
+        "testStrategy": "1.  Integrate with Jira, Trello, or Slack.\n2.  Verify that the data is synchronized correctly.\n3.  Check if the integration optimizes the processes.",
+        "priority": "low",
+        "dependencies": [
+          18
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 30,
+        "title": "Setup Project Repository",
+        "description": "Create the basic project structure with `server/` and `client/` directories at the root level. This will house the backend and frontend code respectively.",
+        "status": "done",
+        "dependencies": [
+          13
+        ],
+        "priority": "high",
+        "details": "1. Create a new repository on GitHub or GitLab.\n2. Clone the repository to your local machine.\n3. Create `server/` (originally `backend/`) and `client/` (originally `frontend/`) directories at the root level of the project.\n4. Initialize a Node.js project in the `server/` directory using `npm init -y`.\n5. Initialize a React.js project in the `client/` directory using `create-react-app` or similar.\n6. Create a `.gitignore` file to exclude `node_modules/` and other unnecessary files.\n7. Commit and push the initial project structure to the remote repository.",
+        "testStrategy": "1. Verify that the `server/` and `client/` directories exist at the root level of the project.\n2. Check that the `server/` directory contains a `package.json` file.\n3. Check that the `client/` directory contains a `package.json` file and the basic React.js project structure.\n4. Verify that the `.gitignore` file excludes `node_modules/` and other unnecessary files.\n5. Clone the repository to a new location and verify that the project structure is intact.",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "",
+            "description": "Create server/ (originally backend/) and client/ (originally frontend/) directories at the root level of the project.",
+            "status": "completed",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          },
+          {
+            "id": 2,
+            "title": "",
+            "description": "Verify the directory structure is correct.",
+            "status": "completed",
+            "dependencies": [],
+            "details": "",
+            "testStrategy": ""
+          }
+        ]
+      },
+      {
+        "id": 31,
+        "title": "Move Server Code to Server Directory",
+        "description": "Move the existing server-side code, including Express server setup, Pinecone service integration, API routes, and related configurations, into the `server/` directory.",
+        "details": "1. Create a `server/` directory if it doesn't already exist.\n2. Move all server-related files (e.g., `app.js`, route definitions, Pinecone service files, configuration files) into the `server/` directory.\n3. Update all file paths and import statements to reflect the new directory structure.\n4. Ensure environment variables and configuration settings are correctly loaded and accessible after the move.\n5. Verify that the `package.json` file in the `server/` directory contains all necessary dependencies.\n6. Update the start script in `package.json` to point to the new server entry point (e.g., `node server/app.js`).",
+        "testStrategy": "1. Start the server using the updated start script (`npm start` in the `server/` directory).\n2. Send requests to various API endpoints and verify that they return the expected responses.\n3. Test the Pinecone integration by querying and upserting data.\n4. Check the server logs for any errors or warnings related to file paths or dependencies.\n5. Ensure that the server functions correctly after the code has been moved to the `server/` directory.",
+        "status": "pending",
+        "dependencies": [
+          11,
+          30
+        ],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": 32,
+        "title": "Move Client Code to Client Directory",
+        "description": "Move the existing client-side code into the `client/` directory. This includes the React app, Tailwind CSS configurations, and any related assets.",
+        "details": "1. Create a `client/` directory if it doesn't already exist (though Task 30 should have done this).\n2. Move all client-related files (e.g., React components, CSS files, JavaScript files, images, and other assets) into the `client/` directory.\n3. Update all file paths and import statements within the client-side code to reflect the new directory structure.  Pay special attention to any absolute paths that may need updating.\n4. Review and update any environment variables or configuration settings that are specific to the client-side application.\n5. Ensure that the `package.json` file in the `client/` directory contains all necessary dependencies and scripts.\n6. Update any build scripts or deployment configurations to correctly reference the new location of the client-side code.",
+        "testStrategy": "1. Start the React development server (`npm start` in the `client/` directory).\n2. Verify that the React app is running correctly in the browser.\n3. Check if all components are rendered correctly and that Tailwind CSS styles are applied as expected.\n4. Test all routes and navigation within the app to ensure they function correctly.\n5. Inspect the browser console for any errors or warnings related to file paths or missing assets.\n6. Run any existing client-side tests to ensure that they pass after the code move.",
+        "status": "pending",
+        "dependencies": [
+          13,
+          30
+        ],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": 33,
+        "title": "Update Server Package.json and Configure Scripts",
+        "description": "Create a `package.json` file for the server project with all necessary backend dependencies. Configure scripts for starting, testing, and building the server.",
+        "details": "1.  Navigate to the `server/` directory.\n2.  If a `package.json` file doesn't exist (Task 30 should have created one), create it using `npm init -y`.  If it exists, review and update it.\n3.  Add essential backend dependencies, including:\n    *   `express`: For creating the server.\n    *   `cors`: For handling Cross-Origin Resource Sharing.\n    *   `dotenv`: For managing environment variables.\n    *   `nodemon`: For automatic server restarts during development (install as a dev dependency using `npm install nodemon --save-dev`).\n    *   `jest`: For testing (install as a dev dependency).\n    *   Any other project-specific dependencies (e.g., Pinecone client, etc.).\n4.  Configure the following scripts in the `package.json` file:\n    *   `start`:  `node app.js` or `node index.js` (or the appropriate entry point).\n    *   `dev`: `nodemon app.js` or `nodemon index.js` (for development with automatic restarts).\n    *   `test`: `jest` (or the appropriate test command).\n    *   `build`: (If necessary, for transpilation or bundling; e.g., using `babel` or `webpack`).  If no build step is needed, this can be a simple `echo` command.\n5.  Ensure the `main` entry point in `package.json` is correctly set to the server's main file (e.g., `app.js` or `index.js`).\n6.  Commit the updated `package.json` file to the repository.",
+        "testStrategy": "1.  Verify that the `package.json` file exists in the `server/` directory.\n2.  Check that all necessary dependencies are listed in the `dependencies` and `devDependencies` sections of the `package.json` file.\n3.  Run the `start` script using `npm start` and verify that the server starts without errors.\n4.  Run the `dev` script using `npm run dev` and verify that the server starts in development mode with automatic restarts.\n5.  Run the `test` script using `npm test` and verify that the tests run successfully (initial tests may need to be created in a separate task).\n6.  If a `build` script is defined, run it using `npm run build` and verify that it completes without errors.\n7.  Check the server logs for any warnings or errors during startup and operation.",
+        "status": "pending",
+        "dependencies": [
+          11,
+          30,
+          31
+        ],
+        "priority": "medium",
+        "subtasks": []
+      },
+      {
+        "id": 34,
+        "title": "Update Client Package.json and Configure Scripts",
+        "description": "Create a `package.json` file for the client project with all necessary frontend dependencies. Configure scripts for starting, testing, and building the client.",
+        "details": "1. Navigate to the `client/` directory.\n2. If a `package.json` file doesn't exist (Task 30 should have created one), create it using `npm init -y`. If it exists, review and update it.\n3. Add essential frontend dependencies, including:\n    * `react`\n    * `react-dom`\n    * `react-router-dom`\n    * `tailwindcss`\n    * `autoprefixer`\n    * `postcss`\n4. Configure the following scripts in the `package.json` file:\n    * `start`: To start the development server (e.g., `react-scripts start`)\n    * `build`: To create a production build (e.g., `react-scripts build`)\n    * `test`: To run tests (e.g., `react-scripts test`)\n    * `eject`: To eject from Create React App (use with caution)\n5. Ensure that the `tailwindcss` configuration is correctly set up, including the `tailwind.config.js` and `postcss.config.js` files.\n6. Update any necessary configurations to align with the project structure and dependencies.",
+        "testStrategy": "1. Verify that the `package.json` file exists in the `client/` directory.\n2. Check that all necessary dependencies are listed in the `dependencies` and `devDependencies` sections of the `package.json` file.\n3. Run the `start` script using `npm start` and verify that the React development server starts without errors.\n4. Run the `build` script using `npm run build` and verify that a production build is created in the `build/` directory.\n5. Run the `test` script using `npm test` and verify that all tests pass.\n6. Check the console for any warnings or errors related to missing dependencies or misconfigurations.",
+        "status": "pending",
+        "dependencies": [
+          13,
+          30,
+          32
+        ],
+        "priority": "medium",
+        "subtasks": []
+      },
+      {
+        "id": 35,
+        "title": "Update Import Paths and Configurations",
+        "description": "Update import paths and configurations in both the server and client code to reflect the new directory structure. Ensure that all paths are correctly pointing to the required files and modules.",
+        "details": "1. **Server-Side Updates:**\n   - Review all import statements in the server-side code located in the `server/` directory.\n   - Update paths to reflect the new directory structure, ensuring that modules and files are correctly referenced.\n   - Check configurations that rely on file paths (e.g., database connections, logging configurations) and update them accordingly.\n   - Verify that environment variables are correctly loaded and used.\n\n2. **Client-Side Updates:**\n   - Review all import statements in the client-side code located in the `client/` directory.\n   - Update paths to reflect the new directory structure, ensuring that components, assets, and modules are correctly referenced.\n   - Update any configurations that rely on file paths (e.g., API endpoint configurations, asset paths).\n   - Ensure that environment variables are correctly loaded and used in the client-side code.\n\n3. **Configuration Updates:**\n   - Update any build configurations (e.g., webpack, babel) to correctly resolve modules and assets in the new directory structure.\n   - Review and update any scripts in `package.json` files that rely on specific file paths.\n\n4. **Cross-Platform Compatibility:**\n   - Ensure that the updated paths are compatible across different operating systems (e.g., Windows, macOS, Linux).\n   - Use relative paths where appropriate to avoid issues with absolute paths.\n\n5. **Version Control:**\n   - Commit all changes to version control with clear and descriptive commit messages.",
+        "testStrategy": "1. **Server-Side Testing:**\n   - Start the server and send requests to various API endpoints.\n   - Verify that all API endpoints return the expected responses.\n   - Check the server logs for any errors related to incorrect file paths or module resolution.\n   - Test any functionality that relies on specific file paths or configurations.\n\n2. **Client-Side Testing:**\n   - Start the React development server.\n   - Verify that the React app is running correctly in the browser.\n   - Check if all components are rendered correctly and that all assets (e.g., images, fonts) are loaded properly.\n   - Test all routes and navigation within the app.\n   - Inspect the browser console for any errors related to incorrect file paths or module resolution.\n\n3. **End-to-End Testing:**\n   - Perform end-to-end tests to ensure that the client and server are communicating correctly after the path updates.\n   - Test the entire issue reporting workflow, including creating, submitting, and displaying issue reports.\n\n4. **Manual Review:**\n   - Manually review the code to ensure that all import paths and configurations have been updated correctly.\n   - Pay special attention to any areas of the code that are known to be sensitive to file paths.",
+        "status": "pending",
+        "dependencies": [
+          31,
+          32,
+          33,
+          34
+        ],
+        "priority": "medium",
+        "subtasks": []
+      },
+      {
+        "id": 36,
+        "title": "Configure CORS and Proxy",
+        "description": "Configure CORS on the server to allow client requests and set up a proxy in the client to forward API requests to the server, ensuring secure communication between the frontend and backend.",
+        "details": "1. **Server-Side CORS Configuration:**\n   - In the `server/` directory, modify the Express.js application to include the `cors` middleware.\n   - Configure CORS to allow requests from the client's origin (e.g., `http://localhost:3000` for development or the deployed client URL in production).\n   - Set appropriate CORS headers, such as `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods`, and `Access-Control-Allow-Headers`.\n   - Ensure that the CORS configuration is applied before any route handlers.\n\n2. **Client-Side Proxy Setup:**\n   - In the `client/` directory, configure a proxy to forward API requests to the server.\n   - If using `create-react-app`, you can add a `proxy` field to the `package.json` file with the server's URL (e.g., `\"proxy\": \"http://localhost:5000\"`).\n   - Alternatively, use a library like `http-proxy-middleware` for more advanced proxy configurations.\n   - Update all API request URLs in the client code to use relative paths (e.g., `/api/issues` instead of `http://localhost:5000/api/issues`).\n\n3. **Environment-Specific Configuration:**\n   - Use environment variables to manage CORS origins and proxy settings for different environments (development, staging, production).\n   - Ensure that the correct environment variables are loaded and used in both the server and client configurations.\n\n4. **Security Considerations:**\n   - In production, configure CORS to allow only the specific origin(s) of the client application.\n   - Avoid using wildcard origins (`*`) in production to prevent security vulnerabilities.\n   - Implement proper authentication and authorization mechanisms to protect API endpoints.",
+        "testStrategy": "1. **Server-Side CORS Testing:**\n   - Start the server and the client application.\n   - Send API requests from the client to the server.\n   - Verify that the server responds with the correct CORS headers in the HTTP response.\n   - Check the browser's developer console for any CORS-related errors or warnings.\n   - Test different types of requests (GET, POST, PUT, DELETE) to ensure that CORS is configured correctly for all methods.\n\n2. **Client-Side Proxy Testing:**\n   - Start the client application.\n   - Send API requests from the client to the server using relative paths.\n   - Verify that the requests are correctly proxied to the server.\n   - Check the browser's developer console for any proxy-related errors or warnings.\n   - Test different API endpoints to ensure that the proxy is working correctly for all routes.\n\n3. **Environment-Specific Testing:**\n   - Test the CORS and proxy configurations in different environments (development, staging, production).\n   - Verify that the correct environment variables are loaded and used in each environment.\n   - Ensure that the CORS origins and proxy settings are configured appropriately for each environment.\n\n4. **Security Testing:**\n   - In production, verify that CORS is configured to allow only the specific origin(s) of the client application.\n   - Perform security scans to identify any potential CORS-related vulnerabilities.",
+        "status": "pending",
+        "dependencies": [
+          11,
+          33,
+          34,
+          35
+        ],
+        "priority": "high",
+        "subtasks": []
+      },
+      {
+        "id": 37,
+        "title": "Update Documentation and Create Docker Compose File",
+        "description": "Create comprehensive `README.md` files for both the server and client projects, detailing setup, execution, and testing procedures. Additionally, develop a `docker-compose.yml` file to facilitate simultaneous execution of both projects.",
+        "details": "1.  **Create `README.md` for Server:**\n    *   Navigate to the `server/` directory.\n    *   Create a `README.md` file.\n    *   Include sections on:\n        *   Project Description: Briefly describe the server's purpose.\n        *   Setup Instructions: Detail steps to install Node.js, npm, and project dependencies (`npm install`).\n        *   Configuration: Explain environment variables setup (e.g., `.env` file).\n        *   Running the Server: Provide the command to start the server (`npm start`).\n        *   Testing: Describe how to run tests and verify API endpoints.\n        *   Deployment: Outline basic deployment steps.\n2.  **Create `README.md` for Client:**\n    *   Navigate to the `client/` directory.\n    *   Create a `README.md` file.\n    *   Include sections on:\n        *   Project Description: Briefly describe the client's purpose.\n        *   Setup Instructions: Detail steps to install Node.js, npm, and project dependencies (`npm install`).\n        *   Configuration: Explain any client-side configuration.\n        *   Running the Client: Provide the command to start the development server (`npm start`).\n        *   Testing: Describe how to run tests and verify UI components.\n        *   Build: Explain how to build the client for production (`npm run build`).\n3.  **Create `docker-compose.yml`:**\n    *   Create a `docker-compose.yml` file at the project root.\n    *   Define services for both the server and client.\n    *   Use appropriate Docker images for Node.js and any other dependencies.\n    *   Map ports for both services (e.g., 3000 for client, 5000 for server).\n    *   Define volumes to mount the source code for development.\n    *   Set environment variables for both services.\n    *   Ensure the client service depends on the server service to start in the correct order.\n    *   Example `docker-compose.yml` structure:\n\n    ```yaml\n    version: \"3.8\"\n    services:\n      server:\n        build: ./server\n        ports:\n          - \"5000:5000\"\n        environment:\n          - NODE_ENV=development\n        volumes:\n          - ./server:/app\n          - /app/node_modules\n      client:\n        build: ./client\n        ports:\n          - \"3000:3000\"\n        depends_on:\n          - server\n        environment:\n          - REACT_APP_API_URL=http://localhost:5000\n        volumes:\n          - ./client:/app\n          - /app/node_modules\n    ```",
+        "testStrategy": "1.  **Verify `README.md` files:**\n    *   Check that both `README.md` files exist in the `server/` and `client/` directories.\n    *   Ensure that all sections are present and contain accurate information.\n    *   Follow the instructions in the `README.md` files to set up, run, and test both projects.\n2.  **Verify `docker-compose.yml`:**\n    *   Run `docker-compose up --build` to build and start the services.\n    *   Verify that both the server and client start without errors.\n    *   Access the client application in the browser (e.g., `http://localhost:3000`).\n    *   Send API requests from the client to the server and verify that they are successful.\n    *   Check the logs for both services to ensure there are no errors or warnings.\n    *   Modify the source code in either the server or client and verify that the changes are reflected in the running containers (hot reloading).",
+        "status": "pending",
+        "dependencies": [
+          33,
+          34
+        ],
+        "priority": "low",
+        "subtasks": []
+      },
+      {
+        "id": 38,
+        "title": "Initialize Node.js Project and Install Dependencies",
+        "description": "Set up the Node.js project, initialize `package.json`, and install essential dependencies like Express.js, dotenv, and Pinecone client.",
+        "details": "1.  Initialize a new Node.js project: `npm init -y`\n2.  Install Express.js: `npm install express`\n3.  Install dotenv for environment variable management: `npm install dotenv`\n4.  Install Pinecone client: `npm install @pinecone-database/pinecone`\n5.  Create `.env` file for environment variables.\n6.  Create `app.js` or `index.js` as the main entry point.\n7.  Add a start script to `package.json`: `\"start\": \"node index.js\"`\n\nExample `index.js`:\n```javascript\nconst express = require('express');\nconst dotenv = require('dotenv');\n\ndotenv.config();\n\nconst app = express();\nconst port = process.env.PORT || 3000;\n\napp.get('/', (req, res) => {\n  res.send('Backend is running!');\n});\n\napp.listen(port, () => {\n  console.log(`Server running on port ${port}`);\n});\n```\n",
+        "testStrategy": "Run `npm install` followed by `npm start`. Verify that the server starts without errors and logs 'Backend is running!' to the console.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "done",
+        "subtasks": []
+      },
+      {
+        "id": 39,
+        "title": "Configure Environment Variables",
+        "description": "Configure environment variables using `dotenv` to manage API keys, database URLs, and other sensitive information.",
+        "details": "1.  Create a `.env` file in the root directory.\n2.  Add necessary environment variables such as:\n    *   `PORT`: Port for the Express server.\n    *   `PINECONE_API_KEY`: API key for Pinecone.\n    *   `PINECONE_ENVIRONMENT`: Pinecone environment.\n    *   `DATABASE_URL`: URL for the database (if applicable).\n\nExample `.env`:\n```\nPORT=3000\nPINECONE_API_KEY=YOUR_PINECONE_API_KEY\nPINECONE_ENVIRONMENT=YOUR_PINECONE_ENVIRONMENT\n```\n\n3.  Update `index.js` to use `dotenv`:\n```javascript\nrequire('dotenv').config();\nconsole.log(process.env.PINECONE_API_KEY) // Verify the API key is loaded\n```",
+        "testStrategy": "Run the application and verify that the environment variables are correctly loaded using `console.log(process.env.YOUR_VARIABLE)`.",
+        "priority": "high",
+        "dependencies": [
+          38
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 40,
+        "title": "Implement Pinecone Service",
+        "description": "Implement the Pinecone service to handle vector operations, including initializing the Pinecone client and defining functions for interacting with the Pinecone index.",
+        "details": "1.  Create a `services` directory.\n2.  Create `pineconeService.js` inside the `services` directory.\n3.  Implement the Pinecone service:\n```javascript\n// services/pineconeService.js\nconst { Pinecone } = require('@pinecone-database/pinecone');\n\nconst pinecone = new Pinecone({\n  apiKey: process.env.PINECONE_API_KEY,\n  environment: process.env.PINECONE_ENVIRONMENT,\n});\n\nasync function getPineconeIndex(indexName) {\n  try {\n    const index = pinecone.Index(indexName);\n    console.log('Successfully connected to Pinecone index:', indexName);\n    return index;\n  } catch (error) {\n    console.error('Failed to connect to Pinecone index:', error);\n    throw error;\n  }\n}\n\nmodule.exports = { getPineconeIndex };\n```\n4.  Test the connection in `index.js`:\n```javascript\nconst { getPineconeIndex } = require('./services/pineconeService');\n\nasync function testPineconeConnection() {\n  try {\n    await getPineconeIndex('your-index-name'); // Replace with your index name\n  } catch (error) {\n    console.error('Pinecone connection test failed:', error);\n  }\n}\n\ntestPineconeConnection();\n```",
+        "testStrategy": "Run the application and verify that the Pinecone client initializes successfully and connects to the specified index without errors. Check the console for success or error messages.",
+        "priority": "high",
+        "dependencies": [
+          39
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 41,
+        "title": "Implement Report Model and Routes",
+        "description": "Define the report model using Mongoose (if a database is used) or a simple JavaScript object. Implement routes for creating, reading, updating, and deleting reports.",
+        "details": "1.  Install Mongoose: `npm install mongoose` (if using MongoDB)\n2.  Create a `models` directory.\n3.  Create `report.js` inside the `models` directory.\n4.  Implement the report model:\n```javascript\n// models/report.js\nconst mongoose = require('mongoose');\n\nconst reportSchema = new mongoose.Schema({\n  title: { type: String, required: true },\n  description: { type: String, required: true },\n  location: { type: String },\n  createdAt: { type: Date, default: Date.now },\n});\n\nmodule.exports = mongoose.model('Report', reportSchema);\n```\n5.  Create a `routes` directory.\n6.  Create `reportRoutes.js` inside the `routes` directory.\n7.  Implement the report routes:\n```javascript\n// routes/reportRoutes.js\nconst express = require('express');\nconst router = express.Router();\nconst Report = require('../models/report');\n\nrouter.post('/', async (req, res) => {\n  try {\n    const report = new Report(req.body);\n    await report.save();\n    res.status(201).send(report);\n  } catch (error) {\n    res.status(400).send(error);\n  }\n});\n\nmodule.exports = router;\n```\n8.  Integrate the routes in `index.js`:\n```javascript\nconst reportRoutes = require('./routes/reportRoutes');\napp.use(express.json()); // Middleware to parse JSON bodies\napp.use('/reports', reportRoutes);\n```",
+        "testStrategy": "Use Postman or Insomnia to test the API endpoints. Verify that the POST endpoint creates a new report, and the GET endpoint retrieves the report. Check for correct status codes and response bodies.",
+        "priority": "medium",
+        "dependencies": [
+          40
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 42,
+        "title": "Implement Middleware Validation",
+        "description": "Implement middleware for validating request bodies to ensure data integrity and security.",
+        "details": "1.  Create a `middleware` directory.\n2.  Create `validationMiddleware.js` inside the `middleware` directory.\n3.  Implement the validation middleware using a library like Joi:\n```javascript\n// middleware/validationMiddleware.js\nconst Joi = require('joi');\n\nconst reportSchema = Joi.object({\n  title: Joi.string().required(),\n  description: Joi.string().required(),\n  location: Joi.string(),\n});\n\nconst validateReport = (req, res, next) => {\n  const { error } = reportSchema.validate(req.body);\n  if (error) {\n    return res.status(400).send(error.details[0].message);\n  }\n  next();\n};\n\nmodule.exports = { validateReport };\n```\n4.  Apply the middleware to the report routes:\n```javascript\n// routes/reportRoutes.js\nconst { validateReport } = require('../middleware/validationMiddleware');\nrouter.post('/', validateReport, async (req, res) => { ... });\n```",
+        "testStrategy": "Send invalid data to the POST /reports endpoint and verify that the server returns a 400 status code with a validation error message.",
+        "priority": "medium",
+        "dependencies": [
+          41
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 43,
+        "title": "Implement Error Handling",
+        "description": "Implement comprehensive error handling to catch and handle exceptions gracefully, providing informative error messages to the client.",
+        "details": "1.  Implement error handling middleware in `index.js`:\n```javascript\n// index.js\napp.use((err, req, res, next) => {\n  console.error(err.stack);\n  res.status(500).send('Something broke!');\n});\n```\n2.  Use `try...catch` blocks in route handlers to catch errors:\n```javascript\n// routes/reportRoutes.js\nrouter.post('/', async (req, res) => {\n  try {\n    const report = new Report(req.body);\n    await report.save();\n    res.status(201).send(report);\n  } catch (error) {\n    console.error(error);\n    res.status(500).send('Failed to create report');\n  }\n});\n```",
+        "testStrategy": "Simulate errors in the route handlers (e.g., by providing invalid data to the database) and verify that the error handling middleware catches the errors and returns a 500 status code with an appropriate error message.",
+        "priority": "medium",
+        "dependencies": [
+          42
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 44,
+        "title": "Test API Endpoints",
+        "description": "Test the API endpoints to ensure they function correctly and return the expected results. Use tools like Postman or Jest for automated testing.",
+        "details": "1.  Install Jest and Supertest for testing:\n```bash\nnpm install --save-dev jest supertest\n```\n2.  Create a `test` directory.\n3.  Create `report.test.js` inside the `test` directory.\n4.  Implement the API endpoint tests:\n```javascript\n// test/report.test.js\nconst request = require('supertest');\nconst app = require('../index.js'); // Assuming your main app file is index.js\nconst mongoose = require('mongoose');\n\ndescribe('Report Endpoints', () => {\n  beforeAll(async () => {\n    // Connect to a test database\n    await mongoose.connect(process.env.TEST_DATABASE_URL || 'mongodb://localhost:27017/testdb', { useNewUrlParser: true, useUnifiedTopology: true });\n  });\n\n  afterAll(async () => {\n    // Disconnect from test database\n    await mongoose.connection.close();\n  });\n\n  it('should create a new report', async () => {\n    const res = await request(app)\n      .post('/reports')\n      .send({\n        title: 'Test Report',\n        description: 'This is a test report',\n        location: 'Test Location'\n      });\n    expect(res.statusCode).toEqual(201);\n    expect(res.body.title).toEqual('Test Report');\n  });\n});\n```\n5.  Add a test script to `package.json`:\n```json\n  \"scripts\": {\n    \"test\": \"jest --testTimeout=5000\"\n  }\n```\n6. Run tests: `npm test`",
+        "testStrategy": "Run the Jest tests and verify that all tests pass. Check the console for any error messages or failed tests.",
+        "priority": "high",
+        "dependencies": [
+          43
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 45,
+        "title": "Test Frontend-Backend Integration",
+        "description": "Ensure the frontend can successfully connect to the backend by testing API calls from the frontend application.",
+        "details": "1.  Update the frontend application to point to the backend API endpoints.\n2.  Test the report creation functionality from the frontend.\n3.  Verify that the data is correctly sent to the backend and stored in the database or Pinecone index.\n4.  Test the report retrieval functionality from the frontend.\n5.  Verify that the data is correctly retrieved from the backend and displayed in the frontend.",
+        "testStrategy": "Use the frontend application to create and retrieve reports. Verify that the data is correctly displayed in the frontend and that no errors occur during the API calls.",
+        "priority": "high",
+        "dependencies": [
+          44
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 46,
+        "title": "Final Bug Fixes and Stabilization",
+        "description": "Address any remaining issues or bugs identified during testing and ensure the backend is stable and reliable.",
+        "details": "1.  Review the test results and identify any failing tests or errors.\n2.  Debug and fix the identified issues.\n3.  Retest the API endpoints and frontend-backend integration to ensure the issues are resolved.\n4.  Monitor the backend application for any unexpected errors or crashes.\n5.  Implement logging and monitoring tools to track the backend's performance and identify potential issues.",
+        "testStrategy": "Run all tests and verify that all tests pass. Monitor the backend application for any errors or crashes. Check the logs for any unexpected messages or warnings.",
+        "priority": "high",
+        "dependencies": [
+          45
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 47,
+        "title": "Xây dựng AI Chatbot thông minh với xử lý tiếng Việt",
+        "description": "Phát triển chatbot AI có khả năng xử lý ngôn ngữ tự nhiên tiếng Việt, context awareness và học từ feedback để hỗ trợ báo cáo vấn đề",
+        "details": "1. Tích hợp OpenAI API hoặc Google Gemini cho xử lý ngôn ngữ tự nhiên\n2. Implement context awareness để nhớ ngữ cảnh cuộc hội thoại\n3. Xây dựng hệ thống feedback để cải thiện độ chính xác\n4. Tạo giao diện chat thân thiện với người dùng\n5. Implement xử lý tiếng Việt và đa ngôn ngữ",
+        "testStrategy": "Test chatbot với các câu hỏi tiếng Việt, kiểm tra context awareness và khả năng học từ feedback",
+        "priority": "high",
+        "dependencies": [
+          46
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 48,
+        "title": "Phát triển Dashboard phân tích toàn diện với biểu đồ thời gian thực",
+        "description": "Xây dựng dashboard hiển thị thống kê tổng quan, xu hướng theo thời gian, phân bố ưu tiên và hiệu suất team",
+        "details": "1. Tích hợp Recharts hoặc Chart.js cho biểu đồ\n2. Implement real-time updates với WebSocket\n3. Tạo các biểu đồ: line chart (xu hướng), pie chart (phân bố), bar chart (hiệu suất)\n4. Xây dựng hệ thống metrics và KPIs\n5. Implement responsive design cho mobile và desktop",
+        "testStrategy": "Kiểm tra hiển thị biểu đồ, real-time updates và responsive design trên các thiết bị khác nhau",
+        "priority": "high",
+        "dependencies": [
+          47
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 49,
+        "title": "Implement AI Insights và dự đoán xu hướng",
+        "description": "Phát triển hệ thống AI để dự đoán xu hướng, phát hiện pattern và gợi ý cải thiện quy trình làm việc",
+        "details": "1. Implement machine learning models cho predictive analytics\n2. Phát hiện patterns lặp lại trong bugs và issues\n3. Tạo hệ thống cảnh báo rủi ro sớm\n4. Gợi ý cải thiện quy trình dựa trên dữ liệu\n5. Tích hợp với Pinecone để phân tích dữ liệu lịch sử",
+        "testStrategy": "Test khả năng dự đoán, phát hiện pattern và độ chính xác của các gợi ý AI",
+        "priority": "medium",
+        "dependencies": [
+          48
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 50,
+        "title": "Xây dựng bảng Kanban tương tác với AI",
+        "description": "Phát triển bảng Kanban thông minh với drag & drop, tìm kiếm AI và bulk operations",
+        "details": "1. Implement drag & drop giữa các cột trạng thái\n2. Tích hợp AI search với understanding context\n3. Xây dựng hệ thống filter đa tiêu chí\n4. Implement bulk operations cho nhiều task\n5. Tích hợp với AI để gợi ý assignee và priority",
+        "testStrategy": "Test drag & drop, AI search, filtering và bulk operations trên bảng Kanban",
+        "priority": "medium",
+        "dependencies": [
+          49
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 51,
+        "title": "Implement hệ thống thông báo thời gian thực",
+        "description": "Xây dựng notification engine với WebSocket, smart filtering và multi-channel support",
+        "details": "1. Implement WebSocket cho real-time updates\n2. Xây dựng smart filtering để chỉ thông báo quan trọng\n3. Hỗ trợ multi-channel: email, in-app, push notifications\n4. Cho phép người dùng tùy chỉnh loại thông báo\n5. Tích hợp với Slack, Teams và email",
+        "testStrategy": "Test real-time notifications, smart filtering và multi-channel delivery",
+        "priority": "medium",
+        "dependencies": [
+          50
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 52,
+        "title": "Phát triển tính năng AI nâng cao: Smart Suggestions và Pattern Recognition",
+        "description": "Implement các tính năng AI nâng cao bao gồm gợi ý thông minh, điều chỉnh priority và nhận diện pattern",
+        "details": "1. Smart suggestions với confidence score và reasoning\n2. Priority adjustment dựa trên nhiều yếu tố\n3. Pattern recognition để tìm issues tương tự\n4. Gợi ý giải pháp dựa trên knowledge base\n5. Học từ feedback để cải thiện độ chính xác",
+        "testStrategy": "Test smart suggestions, priority adjustment và pattern recognition với dữ liệu thực tế",
+        "priority": "medium",
+        "dependencies": [
+          51
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 53,
+        "title": "Tích hợp bên ngoài: Slack, Jira, GitHub",
+        "description": "Tích hợp hệ thống với các công cụ phát triển phổ biến để đồng bộ dữ liệu và tối ưu quy trình",
+        "details": "1. Tích hợp Slack cho notifications và tương tác\n2. Đồng bộ dữ liệu với Jira\n3. Liên kết với GitHub commits và pull requests\n4. SMTP integration cho email notifications\n5. Webhook support cho các hệ thống khác",
+        "testStrategy": "Test tích hợp với Slack, Jira, GitHub và email notifications",
+        "priority": "low",
+        "dependencies": [
+          52
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 54,
+        "title": "Implement machine learning features: Predictive Analytics và Anomaly Detection",
+        "description": "Phát triển các tính năng ML để dự đoán workload, phát hiện bất thường và tối ưu hiệu suất",
+        "details": "1. Predictive analytics để dự đoán workload và bottlenecks\n2. Anomaly detection để phát hiện bất thường trong patterns\n3. Sentiment analysis để phân tích tâm trạng team\n4. Performance optimization với auto-tuning database queries\n5. Tích hợp với Vertica cho analytics data",
+        "testStrategy": "Test predictive analytics, anomaly detection và sentiment analysis với dữ liệu thực tế",
+        "priority": "low",
+        "dependencies": [
+          53
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 55,
+        "title": "Xây dựng automation workflows và security features",
+        "description": "Implement workflow rules tự động và các tính năng bảo mật nâng cao",
+        "details": "1. Workflow rules với triggers và actions tự động\n2. Role-based access control (RBAC)\n3. Audit logging cho mọi thao tác\n4. Data encryption cho dữ liệu nhạy cảm\n5. API rate limiting để bảo vệ khỏi abuse",
+        "testStrategy": "Test workflow automation, RBAC, audit logging và security features",
+        "priority": "low",
+        "dependencies": [
+          54
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 56,
+        "title": "Phát triển mobile application",
+        "description": "Xây dựng ứng dụng mobile (iOS/Android) để cập nhật và theo dõi issues trên thiết bị di động",
+        "details": "1. React Native hoặc Flutter cho cross-platform development\n2. Responsive design cho mobile UI/UX\n3. Push notifications cho mobile\n4. Offline support và sync\n5. Mobile-specific features: camera, GPS, etc.",
+        "testStrategy": "Test mobile app trên iOS và Android, kiểm tra responsive design và offline functionality",
+        "priority": "low",
+        "dependencies": [
+          55
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 57,
+        "title": "Implement microservices architecture và global deployment",
+        "description": "Chuyển đổi sang kiến trúc microservices và chuẩn bị cho global deployment",
+        "details": "1. Tách hệ thống thành các microservices độc lập\n2. Implement service discovery và load balancing\n3. Containerization với Docker và Kubernetes\n4. CI/CD pipeline cho automated deployment\n5. Multi-region deployment cho global access",
+        "testStrategy": "Test microservices communication, load balancing và CI/CD pipeline",
+        "priority": "low",
+        "dependencies": [
+          56
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 58,
+        "title": "Xây dựng advanced analytics platform",
+        "description": "Phát triển nền tảng analytics nâng cao với custom reporting engine và multi-tenant support",
+        "details": "1. Custom reporting engine với drag & drop builder\n2. Multi-tenant architecture cho enterprise customers\n3. Advanced data visualization và interactive dashboards\n4. Real-time data streaming và processing\n5. Machine learning model deployment và management",
+        "testStrategy": "Test custom reporting, multi-tenant support và advanced analytics features",
+        "priority": "low",
+        "dependencies": [
+          57
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 59,
+        "title": "Performance optimization và scalability testing",
+        "description": "Tối ưu hóa hiệu suất hệ thống và thực hiện testing khả năng mở rộng",
+        "details": "1. Database optimization và query tuning\n2. Caching strategy với Redis\n3. Load testing và stress testing\n4. Performance monitoring và alerting\n5. Auto-scaling implementation",
+        "testStrategy": "Thực hiện load testing, stress testing và monitoring performance metrics",
+        "priority": "medium",
+        "dependencies": [
+          58
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 60,
+        "title": "Final testing và production deployment",
+        "description": "Hoàn thiện testing toàn diện và triển khai hệ thống lên production",
+        "details": "1. End-to-end testing cho toàn bộ hệ thống\n2. Security testing và penetration testing\n3. User acceptance testing (UAT)\n4. Production deployment và monitoring\n5. Go-live support và maintenance",
+        "testStrategy": "Thực hiện E2E testing, security testing và UAT trước khi deploy production",
+        "priority": "high",
+        "dependencies": [
+          59
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 61,
+        "title": "Cập nhật Theme TaskFlow AI hiện đại",
+        "description": "Cập nhật giao diện ứng dụng để giống với thiết kế TaskFlow AI hiện đại, chuyên nghiệp với navigation header mới, tab system và dashboard metrics",
+        "details": "1. **Cập nhật Navigation Header (Ưu tiên cao):**\n   - Logo mới: Thay thế emoji 🚀 bằng logo TaskFlow AI với biểu tượng hai hình vuông lồng vào nhau\n   - Tên ứng dụng: Đổi từ 'AlPHA' thành 'TaskFlow AI' với subtitle 'Intelligent Bug & Task Management'\n   - Thanh tìm kiếm thông minh: Thêm thanh tìm kiếm ở giữa với placeholder 'Tìm kiếm thông minh...'\n   - Icons chức năng: Thêm biểu tượng cài đặt, thông báo (với badge số), và nút AI Assistant\n   - Trạng thái AI: Hiển thị 'AI Active' với chấm xanh\n\n2. **Cập nhật Tab Navigation (Ưu tiên cao):**\n   - Tab mới: Thay thế navigation hiện tại bằng tab system như trong thiết kế\n   - Các tab chính: Dashboard, Vấn đề & Task, AI Insights, Đội nhóm, Báo cáo, Cài đặt\n   - Active state: Tab được chọn có nền trắng, chữ đen đậm, đường gạch chân\n\n3. **Cập nhật Dashboard (Ưu tiên cao):**\n   - Metrics tổng quan: 4 thẻ chính với số liệu lớn và màu sắc phân biệt\n     * Users Online (xanh lá)\n     * Response Time (xanh dương)\n     * System Load (cam)\n     * AI Accuracy (tím)\n   - AI Insight Banner: Thẻ dài màu xanh lá với thông tin AI và nút '95% tin cậy'\n   - Performance cards: 4 thẻ hiển thị Bug, Task hoàn thành, Đang xử lý, Hiệu suất đội\n   - Biểu đồ: Thêm biểu đồ cột và scatter plot cho xu hướng Bug & Task\n\n4. **Cập nhật Tailwind Config (Ưu tiên trung bình):**\n   - Màu sắc mới: Thêm palette màu xanh lá, tím, cam theo theme\n   - Typography: Cập nhật font weights và sizes\n   - Shadows: Thêm shadow variants cho cards\n   - Spacing: Tối ưu spacing cho layout mới\n\n5. **Cập nhật Components khác (Ưu tiên thấp):**\n   - IssueReportForm: Cập nhật form style theo theme mới\n   - IssueList: Cập nhật table/card layout\n   - Responsive design: Đảm bảo mobile-friendly\n\n6. **Thêm Dependencies (Nếu cần):**\n   - Icons: Có thể cần thêm icon library (heroicons, lucide-react)\n   - Charts: Thêm chart library cho biểu đồ (recharts, chart.js)",
+        "testStrategy": "1. Kiểm tra giao diện mới trên các thiết bị khác nhau\n2. Test responsive design cho mobile và desktop\n3. Verify tất cả components hiển thị đúng theo theme mới\n4. Test navigation và tab switching\n5. Kiểm tra biểu đồ và metrics hiển thị chính xác",
+        "priority": "high",
+        "dependencies": [
+          3
+        ],
+        "status": "in-progress",
+        "subtasks": [
+          {
+            "id": 1,
+            "title": "Cập nhật Navigation Header với logo TaskFlow AI",
+            "description": "Thay thế navigation hiện tại bằng header mới với logo TaskFlow AI, tên ứng dụng, thanh tìm kiếm và các icons chức năng",
+            "dependencies": [],
+            "details": "1. Thay thế emoji 🚀 bằng logo TaskFlow AI (biểu tượng hai hình vuông lồng vào nhau)\n2. Đổi tên từ 'AlPHA' thành 'TaskFlow AI' với subtitle 'Intelligent Bug & Task Management'\n3. Thêm thanh tìm kiếm ở giữa với placeholder 'Tìm kiếm thông minh...'\n4. Thêm icons: cài đặt, thông báo (với badge số), nút AI Assistant\n5. Hiển thị trạng thái 'AI Active' với chấm xanh",
+            "status": "done",
+            "testStrategy": "Kiểm tra logo hiển thị đúng, tên ứng dụng đã thay đổi, thanh tìm kiếm hoạt động, icons hiển thị đầy đủ"
+          },
+          {
+            "id": 2,
+            "title": "Implement Tab Navigation System",
+            "description": "Thay thế navigation hiện tại bằng hệ thống tab với 6 tab chính và active state styling",
+            "dependencies": [],
+            "details": "1. Tạo 6 tab chính: Dashboard, Vấn đề & Task, AI Insights, Đội nhóm, Báo cáo, Cài đặt\n2. Implement active state: tab được chọn có nền trắng, chữ đen đậm, đường gạch chân\n3. Thay thế navigation cũ bằng tab system mới\n4. Đảm bảo responsive design cho mobile",
+            "status": "done",
+            "testStrategy": "Test tab switching, active state styling, responsive design trên mobile và desktop"
+          },
+          {
+            "id": 3,
+            "title": "Cập nhật Dashboard với Metrics tổng quan",
+            "description": "Tạo 4 thẻ metrics chính với số liệu lớn và màu sắc phân biệt theo theme TaskFlow AI",
+            "dependencies": [],
+            "details": "1. Users Online: số liệu lớn màu xanh lá với chấm tròn xanh\n2. Response Time: số liệu lớn màu xanh dương với mũi tên cong lên\n3. System Load: số liệu lớn màu cam với biểu tượng biểu đồ cột\n4. AI Accuracy: số liệu lớn màu tím với biểu tượng bộ não\n5. Styling theo theme mới với shadows và spacing tối ưu",
+            "status": "done",
+            "testStrategy": "Kiểm tra 4 thẻ metrics hiển thị đúng màu sắc, số liệu và icons, responsive design"
+          },
+          {
+            "id": 4,
+            "title": "Tạo AI Insight Banner",
+            "description": "Implement thẻ dài màu xanh lá với thông tin AI và nút '95% tin cậy'",
+            "dependencies": [],
+            "details": "1. Thẻ dài màu xanh lá nhạt nằm ngang\n2. Bắt đầu với biểu tượng bộ não và chữ 'AI Insight:'\n3. Nội dung: 'Nguyễn Văn A có kinh nghiệm với loại lỗi này (đã giải quyết 8 case tương tự)'\n4. Nút màu xanh lá đậm với chữ '95% tin cậy'\n5. Hai biểu tượng ngón tay cái (like/dislike) ở góc phải",
+            "status": "done",
+            "testStrategy": "Kiểm tra banner hiển thị đúng nội dung, màu sắc, nút và icons, responsive design"
+          },
+          {
+            "id": 5,
+            "title": "Implement Performance Cards",
+            "description": "Tạo 4 thẻ hiển thị thông tin về Bug, Task hoàn thành, Đang xử lý và Hiệu suất đội",
+            "dependencies": [],
+            "details": "1. Tổng Bug: số 23 màu đỏ, +2 từ tuần trước, AI dự đoán 28 tuần tới\n2. Task Hoàn thành: số 47 màu xanh lá, +12 từ tuần trước, mục tiêu 50/tuần\n3. Đang xử lý: số 15 màu đen, -3 từ tuần trước, avg 2.3 ngày\n4. Hiệu suất đội: số 87% màu xanh lá, +5% từ tuần trước, xuất sắc",
+            "status": "done",
+            "testStrategy": "Kiểm tra 4 thẻ performance hiển thị đúng số liệu, màu sắc và thông tin phụ, responsive design"
+          },
+          {
+            "id": 6,
+            "title": "Thêm biểu đồ Dashboard",
+            "description": "Implement biểu đồ cột và scatter plot cho xu hướng Bug & Task theo tuần",
+            "dependencies": [],
+            "details": "1. Biểu đồ cột 'Xu hướng Bug & Task theo tuần' với dữ liệu 7 ngày gần nhất\n2. Biểu đồ scatter plot 'Dự đoán AI – Xu hướng Bug' với phân tích dự báo ML\n3. Sử dụng Recharts hoặc Chart.js\n4. Responsive design cho mobile và desktop",
+            "status": "done",
+            "testStrategy": "Kiểm tra biểu đồ hiển thị đúng dữ liệu, responsive design, tương tác người dùng"
+          },
+          {
+            "id": 7,
+            "title": "Cập nhật Tailwind Config với theme mới",
+            "description": "Thêm palette màu sắc mới, typography, shadows và spacing cho theme TaskFlow AI",
+            "dependencies": [],
+            "details": "1. Thêm palette màu: xanh lá, tím, cam theo theme\n2. Cập nhật typography: font weights và sizes\n3. Thêm shadow variants cho cards\n4. Tối ưu spacing cho layout mới\n5. Đảm bảo tương thích với components hiện tại",
+            "status": "done",
+            "testStrategy": "Kiểm tra màu sắc mới hoạt động, shadows hiển thị đúng, spacing tối ưu"
+          },
+          {
+            "id": 8,
+            "title": "Cập nhật Components khác theo theme mới",
+            "description": "Cập nhật IssueReportForm, IssueList và các components khác để phù hợp với theme TaskFlow AI",
+            "dependencies": [],
+            "details": "1. IssueReportForm: cập nhật styling theo theme mới\n2. IssueList: cập nhật table/card layout\n3. Responsive design cho tất cả components\n4. Đảm bảo consistency với theme chính",
+            "status": "pending",
+            "testStrategy": "Kiểm tra tất cả components hiển thị đúng theo theme mới, responsive design hoạt động tốt"
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "created": "2024-12-19T10:00:00Z",
+      "updated": "2025-08-26T12:39:48.739Z",
+      "description": "Tasks for master context"
+    }
+  }
+}

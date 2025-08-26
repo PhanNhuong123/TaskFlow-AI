@@ -1,0 +1,54 @@
+# Task ID: 44
+# Title: Test API Endpoints
+# Status: pending
+# Dependencies: 43
+# Priority: high
+# Description: Test the API endpoints to ensure they function correctly and return the expected results. Use tools like Postman or Jest for automated testing.
+# Details:
+1.  Install Jest and Supertest for testing:
+```bash
+npm install --save-dev jest supertest
+```
+2.  Create a `test` directory.
+3.  Create `report.test.js` inside the `test` directory.
+4.  Implement the API endpoint tests:
+```javascript
+// test/report.test.js
+const request = require('supertest');
+const app = require('../index.js'); // Assuming your main app file is index.js
+const mongoose = require('mongoose');
+
+describe('Report Endpoints', () => {
+  beforeAll(async () => {
+    // Connect to a test database
+    await mongoose.connect(process.env.TEST_DATABASE_URL || 'mongodb://localhost:27017/testdb', { useNewUrlParser: true, useUnifiedTopology: true });
+  });
+
+  afterAll(async () => {
+    // Disconnect from test database
+    await mongoose.connection.close();
+  });
+
+  it('should create a new report', async () => {
+    const res = await request(app)
+      .post('/reports')
+      .send({
+        title: 'Test Report',
+        description: 'This is a test report',
+        location: 'Test Location'
+      });
+    expect(res.statusCode).toEqual(201);
+    expect(res.body.title).toEqual('Test Report');
+  });
+});
+```
+5.  Add a test script to `package.json`:
+```json
+  "scripts": {
+    "test": "jest --testTimeout=5000"
+  }
+```
+6. Run tests: `npm test`
+
+# Test Strategy:
+Run the Jest tests and verify that all tests pass. Check the console for any error messages or failed tests.

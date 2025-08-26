@@ -1,0 +1,18 @@
+# Task ID: 4
+# Title: Tích hợp AI phân tích báo cáo
+# Status: pending
+# Dependencies: 2
+# Priority: medium
+# Description: Tích hợp mô hình AI để phân tích báo cáo và đặt câu hỏi bổ sung
+# Details:
+- Kết nối với OpenAI API hoặc model tương tự
+- Implement logic phân tích nội dung báo cáo và đặt câu hỏi bổ sung
+- Tích hợp retrieval từ Pinecone (similarity search + metadata filter) để lấy ngữ cảnh liên quan
+- Lưu trữ và học từ các tương tác trước đó (ghi nhận kết quả/giải pháp vào Pinecone)
+- Tối ưu hóa prompt và response handling
+
+# Test Strategy:
+- Test accuracy của AI analysis
+- Performance testing cho AI calls
+- User experience testing
+- A/B testing cho các prompt khác nhau

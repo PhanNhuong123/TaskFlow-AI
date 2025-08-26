@@ -1,0 +1,51 @@
+# Task ID: 36
+# Title: Configure CORS and Proxy
+# Status: pending
+# Dependencies: 11, 33, 34, 35
+# Priority: high
+# Description: Configure CORS on the server to allow client requests and set up a proxy in the client to forward API requests to the server, ensuring secure communication between the frontend and backend.
+# Details:
+1. **Server-Side CORS Configuration:**
+   - In the `server/` directory, modify the Express.js application to include the `cors` middleware.
+   - Configure CORS to allow requests from the client's origin (e.g., `http://localhost:3000` for development or the deployed client URL in production).
+   - Set appropriate CORS headers, such as `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods`, and `Access-Control-Allow-Headers`.
+   - Ensure that the CORS configuration is applied before any route handlers.
+
+2. **Client-Side Proxy Setup:**
+   - In the `client/` directory, configure a proxy to forward API requests to the server.
+   - If using `create-react-app`, you can add a `proxy` field to the `package.json` file with the server's URL (e.g., `"proxy": "http://localhost:5000"`).
+   - Alternatively, use a library like `http-proxy-middleware` for more advanced proxy configurations.
+   - Update all API request URLs in the client code to use relative paths (e.g., `/api/issues` instead of `http://localhost:5000/api/issues`).
+
+3. **Environment-Specific Configuration:**
+   - Use environment variables to manage CORS origins and proxy settings for different environments (development, staging, production).
+   - Ensure that the correct environment variables are loaded and used in both the server and client configurations.
+
+4. **Security Considerations:**
+   - In production, configure CORS to allow only the specific origin(s) of the client application.
+   - Avoid using wildcard origins (`*`) in production to prevent security vulnerabilities.
+   - Implement proper authentication and authorization mechanisms to protect API endpoints.
+
+# Test Strategy:
+1. **Server-Side CORS Testing:**
+   - Start the server and the client application.
+   - Send API requests from the client to the server.
+   - Verify that the server responds with the correct CORS headers in the HTTP response.
+   - Check the browser's developer console for any CORS-related errors or warnings.
+   - Test different types of requests (GET, POST, PUT, DELETE) to ensure that CORS is configured correctly for all methods.
+
+2. **Client-Side Proxy Testing:**
+   - Start the client application.
+   - Send API requests from the client to the server using relative paths.
+   - Verify that the requests are correctly proxied to the server.
+   - Check the browser's developer console for any proxy-related errors or warnings.
+   - Test different API endpoints to ensure that the proxy is working correctly for all routes.
+
+3. **Environment-Specific Testing:**
+   - Test the CORS and proxy configurations in different environments (development, staging, production).
+   - Verify that the correct environment variables are loaded and used in each environment.
+   - Ensure that the CORS origins and proxy settings are configured appropriately for each environment.
+
+4. **Security Testing:**
+   - In production, verify that CORS is configured to allow only the specific origin(s) of the client application.
+   - Perform security scans to identify any potential CORS-related vulnerabilities.

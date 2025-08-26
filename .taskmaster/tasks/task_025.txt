@@ -1,0 +1,15 @@
+# Task ID: 25
+# Title: Implement Chat System
+# Status: pending
+# Dependencies: 13, 20
+# Priority: low
+# Description: Implement a chat system for direct communication about each report or task.
+# Details:
+1.  Integrate a chat library (e.g., Socket.IO, Pusher).
+2.  Implement UI elements for sending and receiving messages.
+3.  Associate chat messages with specific issue reports or tasks.
+
+# Test Strategy:
+1.  Send a message about an issue report.
+2.  Verify that the message is received by the appropriate users.
+3.  Check if the message is associated with the correct issue report.

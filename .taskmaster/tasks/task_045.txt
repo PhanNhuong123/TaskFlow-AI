@@ -1,0 +1,15 @@
+# Task ID: 45
+# Title: Test Frontend-Backend Integration
+# Status: pending
+# Dependencies: 44
+# Priority: high
+# Description: Ensure the frontend can successfully connect to the backend by testing API calls from the frontend application.
+# Details:
+1.  Update the frontend application to point to the backend API endpoints.
+2.  Test the report creation functionality from the frontend.
+3.  Verify that the data is correctly sent to the backend and stored in the database or Pinecone index.
+4.  Test the report retrieval functionality from the frontend.
+5.  Verify that the data is correctly retrieved from the backend and displayed in the frontend.
+
+# Test Strategy:
+Use the frontend application to create and retrieve reports. Verify that the data is correctly displayed in the frontend and that no errors occur during the API calls.

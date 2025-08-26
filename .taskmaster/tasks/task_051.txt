@@ -1,0 +1,15 @@
+# Task ID: 51
+# Title: Implement hệ thống thông báo thời gian thực
+# Status: pending
+# Dependencies: 50
+# Priority: medium
+# Description: Xây dựng notification engine với WebSocket, smart filtering và multi-channel support
+# Details:
+1. Implement WebSocket cho real-time updates
+2. Xây dựng smart filtering để chỉ thông báo quan trọng
+3. Hỗ trợ multi-channel: email, in-app, push notifications
+4. Cho phép người dùng tùy chỉnh loại thông báo
+5. Tích hợp với Slack, Teams và email
+
+# Test Strategy:
+Test real-time notifications, smart filtering và multi-channel delivery

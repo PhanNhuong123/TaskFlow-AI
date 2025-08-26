@@ -1,0 +1,15 @@
+# Task ID: 56
+# Title: Phát triển mobile application
+# Status: pending
+# Dependencies: 55
+# Priority: low
+# Description: Xây dựng ứng dụng mobile (iOS/Android) để cập nhật và theo dõi issues trên thiết bị di động
+# Details:
+1. React Native hoặc Flutter cho cross-platform development
+2. Responsive design cho mobile UI/UX
+3. Push notifications cho mobile
+4. Offline support và sync
+5. Mobile-specific features: camera, GPS, etc.
+
+# Test Strategy:
+Test mobile app trên iOS và Android, kiểm tra responsive design và offline functionality

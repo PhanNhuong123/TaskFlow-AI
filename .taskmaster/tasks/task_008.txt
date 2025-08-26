@@ -1,0 +1,19 @@
+# Task ID: 8
+# Title: Deployment và DevOps
+# Status: pending
+# Dependencies: 7
+# Priority: low
+# Description: Thiết lập CI/CD pipeline và deployment lên cloud
+# Details:
+- Docker containerization cho ứng dụng
+- Kubernetes deployment configuration
+- CI/CD pipeline với GitHub Actions
+- Monitoring và logging setup
+- Environment configuration (dev, staging, prod)
+- Backup và disaster recovery
+
+# Test Strategy:
+- Test deployment process
+- Verify monitoring và logging
+- Load testing trên production environment
+- Disaster recovery testing

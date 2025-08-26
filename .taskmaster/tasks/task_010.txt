@@ -1,0 +1,17 @@
+# Task ID: 10
+# Title: RAG: truy vấn tương tự, hợp nhất ngữ cảnh và đề xuất giải pháp
+# Status: pending
+# Dependencies: 4, 9
+# Priority: medium
+# Description: Thiết kế flow RAG: retrieve từ Pinecone → hợp nhất ngữ cảnh → gọi LLM → sinh đề xuất và câu hỏi bổ sung.
+# Details:
+- Viết service truy vấn Pinecone (k, filters theo severity/tags)
+- Chiến lược hợp nhất ngữ cảnh (chunking, rerank nếu cần)
+- Xây dựng prompt template có injection ngữ cảnh và định dạng output
+- Tích hợp vào endpoint AI hiện có để trả về đề xuất + câu hỏi bổ sung
+- Ghi nhận feedback người dùng để cải thiện
+
+# Test Strategy:
+- Kiểm thử end-to-end một báo cáo mẫu: truy vấn → đề xuất 
+- Đánh giá chất lượng bằng rubric nội bộ (độ liên quan, tính khả thi)
+- Kiểm tra độ trễ tổng (P50/P95)

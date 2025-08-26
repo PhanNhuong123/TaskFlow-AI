@@ -1,0 +1,37 @@
+# Backend Fix PRD
+
+## Tổng quan
+Backend hiện tại không thể chạy được và cần được fix để có thể hoạt động bình thường. Dự án này là một hệ thống báo cáo sự cố sử dụng Pinecone vector database.
+
+## Vấn đề hiện tại
+- Backend không thể khởi động
+- Có thể có vấn đề với cấu hình, dependencies, hoặc code
+- Cần kiểm tra và fix các lỗi để backend có thể chạy được
+
+## Yêu cầu kỹ thuật
+- Sử dụng Node.js backend
+- Tích hợp với Pinecone vector database
+- API endpoints cho việc báo cáo sự cố
+- Middleware validation
+- Error handling đầy đủ
+
+## Cấu trúc dự án
+- Backend sử dụng Express.js
+- Pinecone service cho vector operations
+- Report model và routes
+- Middleware validation
+- Cấu hình environment variables
+
+## Mục tiêu
+1. Fix tất cả lỗi backend
+2. Đảm bảo backend có thể khởi động thành công
+3. Kiểm tra kết nối database
+4. Test các API endpoints
+5. Đảm bảo frontend có thể kết nối với backend
+
+## Ưu tiên
+- Fix lỗi khởi động backend (cao nhất)
+- Kiểm tra cấu hình và dependencies
+- Test kết nối database
+- Test API endpoints
+- Kiểm tra tích hợp frontend-backend

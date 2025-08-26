@@ -1,0 +1,18 @@
+# Task ID: 6
+# Title: Hệ thống thông báo
+# Status: pending
+# Dependencies: 5
+# Priority: low
+# Description: Implement hệ thống thông báo để gửi email và cập nhật trạng thái
+# Details:
+- Tích hợp với Firebase hoặc AWS SNS
+- Gửi email thông báo cho thành viên và quản lý
+- Push notification cho web app
+- Template email tùy chỉnh
+- Quản lý preferences thông báo
+
+# Test Strategy:
+- Test delivery của email và push notification
+- Performance testing cho notification system
+- User preference testing
+- Integration test với email service

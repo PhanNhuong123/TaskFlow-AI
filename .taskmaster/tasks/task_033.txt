@@ -1,0 +1,32 @@
+# Task ID: 33
+# Title: Update Server Package.json and Configure Scripts
+# Status: pending
+# Dependencies: 11, 30, 31
+# Priority: medium
+# Description: Create a `package.json` file for the server project with all necessary backend dependencies. Configure scripts for starting, testing, and building the server.
+# Details:
+1.  Navigate to the `server/` directory.
+2.  If a `package.json` file doesn't exist (Task 30 should have created one), create it using `npm init -y`.  If it exists, review and update it.
+3.  Add essential backend dependencies, including:
+    *   `express`: For creating the server.
+    *   `cors`: For handling Cross-Origin Resource Sharing.
+    *   `dotenv`: For managing environment variables.
+    *   `nodemon`: For automatic server restarts during development (install as a dev dependency using `npm install nodemon --save-dev`).
+    *   `jest`: For testing (install as a dev dependency).
+    *   Any other project-specific dependencies (e.g., Pinecone client, etc.).
+4.  Configure the following scripts in the `package.json` file:
+    *   `start`:  `node app.js` or `node index.js` (or the appropriate entry point).
+    *   `dev`: `nodemon app.js` or `nodemon index.js` (for development with automatic restarts).
+    *   `test`: `jest` (or the appropriate test command).
+    *   `build`: (If necessary, for transpilation or bundling; e.g., using `babel` or `webpack`).  If no build step is needed, this can be a simple `echo` command.
+5.  Ensure the `main` entry point in `package.json` is correctly set to the server's main file (e.g., `app.js` or `index.js`).
+6.  Commit the updated `package.json` file to the repository.
+
+# Test Strategy:
+1.  Verify that the `package.json` file exists in the `server/` directory.
+2.  Check that all necessary dependencies are listed in the `dependencies` and `devDependencies` sections of the `package.json` file.
+3.  Run the `start` script using `npm start` and verify that the server starts without errors.
+4.  Run the `dev` script using `npm run dev` and verify that the server starts in development mode with automatic restarts.
+5.  Run the `test` script using `npm test` and verify that the tests run successfully (initial tests may need to be created in a separate task).
+6.  If a `build` script is defined, run it using `npm run build` and verify that it completes without errors.
+7.  Check the server logs for any warnings or errors during startup and operation.

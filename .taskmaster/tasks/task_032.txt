@@ -1,0 +1,21 @@
+# Task ID: 32
+# Title: Move Client Code to Client Directory
+# Status: pending
+# Dependencies: 13, 30
+# Priority: high
+# Description: Move the existing client-side code into the `client/` directory. This includes the React app, Tailwind CSS configurations, and any related assets.
+# Details:
+1. Create a `client/` directory if it doesn't already exist (though Task 30 should have done this).
+2. Move all client-related files (e.g., React components, CSS files, JavaScript files, images, and other assets) into the `client/` directory.
+3. Update all file paths and import statements within the client-side code to reflect the new directory structure.  Pay special attention to any absolute paths that may need updating.
+4. Review and update any environment variables or configuration settings that are specific to the client-side application.
+5. Ensure that the `package.json` file in the `client/` directory contains all necessary dependencies and scripts.
+6. Update any build scripts or deployment configurations to correctly reference the new location of the client-side code.
+
+# Test Strategy:
+1. Start the React development server (`npm start` in the `client/` directory).
+2. Verify that the React app is running correctly in the browser.
+3. Check if all components are rendered correctly and that Tailwind CSS styles are applied as expected.
+4. Test all routes and navigation within the app to ensure they function correctly.
+5. Inspect the browser console for any errors or warnings related to file paths or missing assets.
+6. Run any existing client-side tests to ensure that they pass after the code move.
